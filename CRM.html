@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SPS BA">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230B1F33'/%3E%3Ctext x='90' y='98' font-family='Arial' font-size='62' font-weight='bold' fill='white' text-anchor='middle'%3ESPS%3C/text%3E%3Ccircle cx='140' cy='44' r='9' fill='%23FF6A2C'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22SPS%20BA%20Sistema%20Operativo%22%2C%22short_name%22%3A%22SPS%20BA%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B1F33%22%2C%22theme_color%22%3A%22%230B1F33%22%2C%22start_url%22%3A%22.%22%7D">
+<title>SPS BA · Sistema Operativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F33; --navy-2:#13314f; --navy-3:#1c4068;
+  --bg:#F4F6F9; --card:#FFFFFF; --line:#E5E9EF; --line-2:#EEF1F5;
+  --ink:#0B1F33; --grey:#6B7785; --grey-2:#97A1AD;
+  --orange:#FF6A2C; --orange-d:#E5571B; --orange-soft:#FFF1EA;
+  --green:#1F9D6B; --green-soft:#E7F6EF; --amber:#E0A226; --red:#D24B3A; --blue:#2D7FF0;
+  --r:14px; --r-sm:10px;
+  --sh:0 1px 2px rgba(11,31,51,.04),0 6px 20px -10px rgba(11,31,51,.18);
+  --sh-lg:0 20px 50px -20px rgba(11,31,51,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.disp{font-family:"Space Grotesk",sans-serif}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+img{max-width:100%;display:block}
+
+/* logo */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo .mark{width:40px;height:40px;border-radius:10px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.92;position:relative;flex:0 0 auto}
+.logo .mark b{font-family:"Space Grotesk";font-weight:700;font-size:15px;letter-spacing:.02em}
+.logo .mark span{font-size:8px;font-weight:600;color:var(--orange);letter-spacing:.18em}
+.logo .mark::after{content:"";position:absolute;top:7px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.logo .txt{display:flex;flex-direction:column;line-height:1.05}
+.logo .txt b{font-family:"Space Grotesk";font-weight:700;font-size:15px}
+.logo .txt small{font-size:9.5px;color:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:var(--r-sm);padding:11px 15px;font-size:13.5px;font-weight:600;background:var(--navy);color:#fff;transition:filter .12s,transform .1s}
+.btn:active{transform:scale(.98)} .btn:hover{filter:brightness(1.1)}
+.btn.orange{background:var(--orange)} .btn.orange:hover{background:var(--orange-d);filter:none}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--line-2);filter:none}
+.btn.danger{background:transparent;color:var(--red);border:1px solid #f1d4cf}
+.btn.sm{padding:8px 11px;font-size:12px}
+.btn.full{width:100%}
+.btn.block{display:flex}
+
+/* shell */
+.app{max-width:880px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:11px 16px;padding-top:max(11px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--grey)}
+.who .chip{background:var(--navy);color:#fff;font-size:10px;font-weight:600;padding:4px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.who .chip.v{background:var(--blue)} .who .chip.t{background:var(--orange)}
+.iconbtn{background:var(--line-2);border:none;border-radius:9px;width:34px;height:34px;font-size:15px;color:var(--navy);display:flex;align-items:center;justify-content:center}
+main{flex:1;padding:16px 16px 92px;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav-in{max-width:880px;width:100%;display:flex}
+.nav button{flex:1;background:none;border:none;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--grey-2);font-size:10px;font-weight:600}
+.nav button .ic{font-size:19px;line-height:1}
+.nav button.on{color:var(--navy)}
+.nav button.on .ic{transform:translateY(-1px)}
+
+/* cards & layout */
+.section-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.section-h h2{font-size:21px}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:6px;font-family:"IBM Plex Mono"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.card.pad{padding:16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.muted{color:var(--grey)}
+.hr{height:1px;background:var(--line-2);border:0;margin:13px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px}
+.kpi .l{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--grey)}
+.kpi .v{font-family:"Space Grotesk";font-weight:700;font-size:22px;margin-top:5px}
+.kpi .v.o{color:var(--orange)}
+
+/* pills / status */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;background:var(--line-2);color:var(--grey)}
+.pill.cat{background:var(--orange-soft);color:var(--orange-d)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px}
+.st .dot{width:7px;height:7px;border-radius:50%}
+.st.disp{background:#eef2f6;color:#56636f} .st.disp .dot{background:#8a93a0}
+.st.work{background:var(--green-soft);color:#147a51} .st.work .dot{background:var(--green)}
+.st.break{background:#fef6e6;color:#9a6f12} .st.break .dot{background:var(--amber)}
+.st.stop{background:#fbe9e6;color:#b23b2c} .st.stop .dot{background:var(--red)}
+.st.done{background:#e9f0fb;color:#1c5fc0} .st.done .dot{background:var(--blue)}
+
+/* product/list rows */
+.prod{display:flex;gap:12px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}
+.prod .ph{width:54px;height:54px;border-radius:10px;background:var(--line-2);flex:0 0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--grey-2);font-size:20px}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .info{flex:1;min-width:0}
+.prod .info .nm{font-weight:600;font-size:14px;line-height:1.25}
+.prod .info .meta{font-size:11.5px;color:var(--grey);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.prod .price{text-align:right;flex:0 0 auto}
+.prod .price .v{font-family:"Space Grotesk";font-weight:700;font-size:15px}
+.prod .price .c{font-size:10px;color:var(--grey-2)}
+.code{font-family:"IBM Plex Mono";font-size:10.5px;font-weight:600;color:var(--navy);background:var(--line-2);padding:2px 6px;border-radius:5px}
+
+/* forms */
+.field{margin:11px 0}
+.field>label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);margin-bottom:6px}
+.inp{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;font-size:14px;background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,31,51,.08)}
+textarea.inp{resize:vertical;min-height:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type=range]{flex:1;accent-color:var(--orange)}
+.range-row .val{font-family:"Space Grotesk";font-weight:700;font-size:16px;min-width:52px;text-align:right;color:var(--orange-d)}
+
+/* photo upload */
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:8px}
+.photo-grid .pcell{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--line-2)}
+.photo-grid .pcell img{width:100%;height:100%;object-fit:cover}
+.photo-grid .pcell .rm{position:absolute;top:4px;right:4px;background:rgba(11,31,51,.7);color:#fff;border:none;border-radius:6px;width:22px;height:22px;font-size:13px}
+.photo-grid .pcell .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:9px;padding:8px 5px 4px;font-weight:600}
+.add-photo{border:1.5px dashed var(--line);border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--grey);font-size:11px;font-weight:600;background:#fff}
+.add-photo input{display:none}
+
+/* modal */
+.mbg{position:fixed;inset:0;background:rgba(11,31,51,.5);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.mbg.on{display:flex}
+@media(min-width:560px){.mbg.on{align-items:center;padding:20px}}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;border-radius:20px 20px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-lg);animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:560px){.modal{border-radius:18px}}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.modal-h{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:between;gap:10px;position:sticky;top:0;background:#fff}
+.modal-h h3{font-size:17px;flex:1}
+.modal-b{padding:16px 18px;overflow:auto}
+.modal-f{padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:9px;background:#fff}
+.x{background:var(--line-2);border:none;border-radius:8px;width:32px;height:32px;font-size:16px;color:var(--navy);flex:0 0 auto}
+
+/* presupuesto paper */
+.pp{font-family:"Inter";color:var(--ink)}
+.pp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.pp-meta{text-align:right;font-size:11px;color:var(--grey)}
+.pp-meta .n{font-family:"IBM Plex Mono";font-weight:600;color:var(--ink);font-size:14px;margin:3px 0}
+.pp-cli{font-size:12.5px;margin:13px 0;display:grid;gap:3px}
+.pp-cli span{color:var(--grey);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+table.ppt{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+table.ppt th{background:var(--navy);color:#fff;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;padding:8px 9px;text-align:left}
+table.ppt th:last-child,table.ppt td:last-child{text-align:right}
+table.ppt td{padding:9px;border-bottom:1px solid var(--line)}
+table.ppt td.amt{font-family:"IBM Plex Mono";font-weight:600;white-space:nowrap}
+table.ppt tr.tot td{background:var(--bg);border-top:2px solid var(--navy);border-bottom:0;font-family:"Space Grotesk";font-weight:700;font-size:15px}
+table.ppt tr.tot td.amt{color:var(--orange-d);font-size:17px}
+.pp-pay{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0}
+.pp-pay .b{flex:1 1 150px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pp-pay .b .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--grey);font-weight:600}
+.pp-pay .b .v{font-family:"IBM Plex Mono";font-weight:600;font-size:15px;color:var(--navy);margin-top:4px}
+.pp-cond{font-size:10.5px;color:var(--grey);padding-left:16px;margin:10px 0 0}
+.pp-cond li{margin:3px 0}
+
+/* internal detail box */
+.intbox{background:var(--navy);color:#dfe7ef;border-radius:var(--r);padding:14px;margin-top:12px}
+.intbox .row{display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.1)}
+.intbox .row:last-child{border-bottom:0}
+.intbox .row .v{font-family:"IBM Plex Mono";font-weight:600;color:#fff}
+.intbox .row.win .v{color:#7fe0ad} .intbox .row.cut .v{color:#ffb3a1}
+.intbox .row.big{padding-top:9px} .intbox .row.big .l{font-family:"Space Grotesk";font-weight:700;font-size:15px;color:#fff}
+.intbox .row.big .v{font-size:18px;color:var(--orange)}
+
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-dow span{text-align:center;font-size:10px;font-weight:600;color:var(--grey-2);text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:#fff;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;cursor:pointer;position:relative;transition:background .12s}
+.cal-cell.out{border:none;background:transparent;cursor:default}
+.cal-cell:not(.out):active{background:var(--line-2)}
+.cal-cell .cn{font-size:12px;font-weight:600;color:var(--ink)}
+.cal-cell.today{border-color:var(--orange)}
+.cal-cell.today .cn{color:var(--orange-d)}
+.cal-cell.sel{background:var(--navy);border-color:var(--navy)}
+.cal-cell.sel .cn{color:#fff}
+.cal-cell .cdots{display:flex;gap:2px;margin-top:auto;flex-wrap:wrap;justify-content:center;padding-bottom:1px}
+.cdot{width:5px;height:5px;border-radius:50%;background:var(--grey-2)}
+.cdot.s-disp{background:#8a93a0}.cdot.s-work{background:var(--green)}.cdot.s-break{background:var(--amber)}.cdot.s-stop{background:var(--red)}.cdot.s-done{background:var(--blue)}
+.cal-cell.sel .cdot{outline:1px solid rgba(255,255,255,.5)}
+.composer{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.comp-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg)}
+.comp-tab{flex:1;background:none;border:none;padding:10px 3px;font-size:11px;font-weight:600;color:var(--grey);border-bottom:2px solid transparent}
+.comp-tab.on{color:var(--navy);border-bottom-color:var(--orange);background:#fff}
+.comp-body{padding:12px}
+.act-item{border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:10px;padding:11px 12px;margin-bottom:9px;background:#fff}
+.act-head{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.act-ic{font-size:14px}
+.act-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--grey)}
+.act-del{margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;width:24px;height:24px;color:var(--red);font-size:11px;cursor:pointer}
+.act-tx{font-size:13px;color:var(--ink)}
+.act-meta{font-size:10.5px;color:var(--grey-2);margin-top:7px}
+.act-due{font-size:11px;color:var(--grey);margin-top:3px;font-weight:600}
+.act-due.over{color:var(--red)}
+.act-reply{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:7px;font-size:12px}
+.act-reply b{font-size:10.5px;color:var(--blue)}
+.cdot.s-event{background:var(--orange)}
+.empty{text-align:center;padding:36px 16px;color:var(--grey)}
+.empty .ic{font-size:34px;margin-bottom:8px}
+.sup{display:flex;gap:11px;padding:13px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}
+.sup .rb{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:var(--orange-soft);color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-size:18px}
+.sup .nm{font-weight:600;font-size:14px}
+.sup .ru{font-size:11.5px;color:var(--grey)}
+.sup .ct{font-size:12px;margin-top:5px}
+.sup .ct a{color:var(--navy);text-decoration:none;font-weight:600}
+.banner{background:var(--orange-soft);border:1px solid #ffd9c6;color:#8a3d15;font-size:12px;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+
+/* login */
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px;background:radial-gradient(120% 80% at 50% -10%,#16335280,transparent),var(--navy)}
+.login .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px 22px;width:100%;max-width:380px;box-shadow:var(--sh-lg)}
+.login h1{color:#fff;font-size:23px}
+.login .sl{color:#9fb2c6;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;font-family:"IBM Plex Mono"}
+.login .inp{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff;text-align:center;letter-spacing:.1em;font-weight:600}
+.login .inp::placeholder{color:#7e91a6}
+.login .hint{color:#8aa0b6;font-size:11px;text-align:center;margin-top:14px;line-height:1.7}
+.login .hint code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:5px;color:#fff;font-family:"IBM Plex Mono"}
+.login .mark{width:58px;height:58px;border-radius:16px;margin:0 auto 14px}
+.login .mark b{font-size:21px} .login .mark span{font-size:11px}
+
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;inset:0;padding:24px;background:#fff}
+  .nav,.topbar{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+  <div class="glass">
+    <div class="logo" style="justify-content:center;margin-bottom:6px"><div class="mark"><b>SPS</b><span>BA</span></div></div>
+    <div style="text-align:center"><h1>Smart Property Solutions</h1><div class="sl">Build · Secure · Power · Automate</div></div>
+    <form id="loginForm" onsubmit="event.preventDefault();doLogin()">
+    <div class="field" style="margin-top:20px"><label style="color:#9fb2c6">Email</label>
+      <input class="inp" id="loginEmail" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tu@email.com">
+    </div>
+    <div class="field" style="margin-top:12px"><label style="color:#9fb2c6">Contraseña</label>
+      <input class="inp" id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <div id="loginErr" style="display:none;color:#ff8a8a;font-size:12px;margin:10px 0 0;text-align:center"></div>
+    <button class="btn orange full" id="loginBtn" type="submit" style="margin-top:16px">Ingresar</button>
+    <div class="hint">Ingresá con el email y la contraseña que te dio la Dirección.</div>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app" style="display:none">
+  <div class="topbar">
+    <div class="logo"><div class="mark"><b>SPS</b><span>BA</span></div><div class="txt"><b>SPS BA</b><small>Sistema Operativo</small></div></div>
+    <div class="who"><span id="whoName"></span><span class="chip" id="whoRole"></span><button class="iconbtn" onclick="logout()" title="Salir">⏻</button></div>
+  </div>
+  <main id="main"></main>
+  <nav class="nav"><div class="nav-in" id="navIn"></div></nav>
+</div>
+
+<!-- MODAL -->
+<div class="mbg" id="mbg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-h"><h3 id="mTitle">—</h3><button class="x" onclick="closeModal()">✕</button></div>
+    <div class="modal-b" id="mBody"></div>
+    <div class="modal-f" id="mFoot"></div>
+  </div>
+</div>
+
+<div id="printArea" style="display:none"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ============ STORAGE ============ */
+const KEY='spsba_v1'; let MEM=null, noPersist=false;
+function _load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return MEM}}
+function _save(){try{localStorage.setItem(KEY,JSON.stringify(S));MEM=S}catch(e){MEM=S;noPersist=true} cloudSave();}
+/* ============ SUPABASE (nube) ============ */
+const SUPA_URL='https://uqgifdqcktgkxqeagety.supabase.co';
+const SUPA_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxZ2lmZHFja3Rna3hxZWFnZXR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1Njc5MzksImV4cCI6MjA5ODE0MzkzOX0.uglag-Bt460_QXoxzYpot9GY-Vna9vXYRi7POJ6XKZ8';
+let sb=null;
+try{ if(window.supabase&&window.supabase.createClient){ sb=window.supabase.createClient(SUPA_URL,SUPA_ANON,{auth:{persistSession:true,autoRefreshToken:true}}); } }catch(e){ console.error('Supabase init',e); }
+/* ============ EMAIL (EmailJS · envío real desde el CRM) ============ */
+const EMAIL_CFG={
+  publicKey:  'XXxZeAa5d4u9GRSZy',     // EmailJS → Account → General → Public Key
+  serviceId:  'service_967qipu',       // EmailJS → Email Services (tu Gmail conectado)
+  templateId: 'template_mv2ft5w',      // EmailJS → Email Templates
+  from_name:  'SPS BA',
+  reply_to:   'hello.spsba@gmail.com'  // a dónde te contesta el cliente
+};
+const EMAIL_ON = EMAIL_CFG.publicKey && !EMAIL_CFG.publicKey.startsWith('TU_');
+try{ if(EMAIL_ON && window.emailjs) emailjs.init({publicKey:EMAIL_CFG.publicKey}); }catch(e){ console.error('EmailJS init',e); }
+let CLOUD={org_id:null,ready:false};
+let _cloudT=null;
+function cloudSave(){
+  if(!sb||!CLOUD.org_id||!CLOUD.ready) return;
+  clearTimeout(_cloudT);
+  _cloudT=setTimeout(async()=>{
+    try{ const {error}=await sb.from('crm_state').upsert({org_id:CLOUD.org_id,data:S,updated_at:new Date().toISOString()}); if(error)console.error('cloudSave',error); }
+    catch(e){ console.error('cloudSave',e); }
+  },800);
+}
+function showLogin(){ var l=document.getElementById('login'),a=document.getElementById('app'); if(l)l.style.display='flex'; if(a)a.style.display='none'; }
+function loginError(m){ var e=document.getElementById('loginErr'); if(e){ e.textContent=m||''; e.style.display=m?'block':'none'; } }
+async function hydrateAndShow(){
+  if(!sb){ showLogin(); return; }
+  let user=null;
+  try{ const r=await sb.auth.getUser(); user=r.data?r.data.user:null; }catch(e){}
+  if(!user){ showLogin(); return; }
+  let prof=null;
+  try{ const r=await sb.from('users').select('org_id,nombre,rol').eq('id',user.id).single(); prof=r.data; }catch(e){}
+  if(!prof){ loginError('Tu usuario no esta ligado a ninguna empresa. Avisa a la Direccion.'); try{await sb.auth.signOut();}catch(e){} showLogin(); return; }
+  CLOUD.org_id=prof.org_id;
+  try{
+    const r=await sb.from('crm_state').select('data').eq('org_id',prof.org_id).single();
+    if(r.data&&r.data.data&&r.data.data.products){ S=r.data.data; }
+  }catch(e){ /* primera vez: aun no hay estado en la nube */ }
+  migrate();
+  // Sincronizar el equipo real (usuarios de Supabase) con el roster interno,
+  // para que las asignaciones usen los MISMOS nombres con que la gente inicia sesión.
+  try{
+    const tm=await sb.from('users').select('nombre,rol,comision');
+    if(tm&&tm.data){ S.users=S.users||[];
+      tm.data.forEach(m=>{ if(!m.nombre)return;
+        let u=S.users.find(x=>x.name===m.nombre);
+        if(u){ u.role=m.rol; if(m.comision!=null)u.commPct=m.comision; }
+        else { S.users.push({id:uid(),name:m.nombre,role:m.rol,code:'',commPct:(m.comision!=null?m.comision:(m.rol==='vendedor'?6:0)),phone:''}); }
+      });
+    }
+  }catch(e){ console.error('sync team',e); }
+  S.session={role:prof.rol,name:prof.nombre||user.email,code:user.email,uid:user.id,org_id:prof.org_id};
+  CLOUD.ready=true;
+  loadLeads(true);
+  cloudSave();   // si era la primera vez, sube el estado inicial
+  showApp();
+}
+const fmt=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Math.round(n||0));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'long',year:'numeric'});
+const onlyDigits=s=>String(s||'').replace(/\D/g,'');
+function waLink(phone,text){const p=onlyDigits(phone);return `https://wa.me/${p}?text=${encodeURIComponent(text)}`}
+const STOCK={ok:{n:'En stock',cl:'work'},low:{n:'Stock bajo',cl:'break'},out:{n:'Sin stock / a pedido',cl:'stop'}};
+const CONVST={pend:{n:'Esperando al técnico',cl:'break'},acc:{n:'Aceptada · contrato firmado',cl:'done'},rej:{n:'Rechazada',cl:'stop'}};
+const FX_DEFAULT=1490;
+const CLIENT_TIPOS=['Propietario','Airbnb / Renta corta','Empresa / Oficina','Coworking','Embajada','Arquitecto / Estudio','Inmobiliaria','Inversor internacional','Expatriado','Compra web'];
+const ORIGENES=['Web','Instagram','WhatsApp','Referido','Google','Otro'];
+const IDIOMAS=['Español','English','Português'];
+function fmtCur(ars,cur,rate){if(cur==='USD'){return 'US$ '+new Intl.NumberFormat('es-AR',{maximumFractionDigits:0}).format(Math.round((ars||0)/(rate||FX_DEFAULT)))}return fmt(ars)}
+const CONTRATO_DEFAULT=
+`CONTRATO DE CUMPLIMIENTO DE SERVICIO — SPS BA
+
+Obra: {obra}  ·  Cliente: {cliente}
+Dirección: {dir}
+Fecha de ejecución: {fecha}  ·  Hora: {hora}
+Prestador (técnico): {tecnico}
+Tarifa acordada: {tarifa}
+
+1. El Prestador acepta ejecutar el trabajo como profesional autónomo, con herramientas y EPI propios y seguro de Accidentes Personales vigente.
+2. El Prestador confirma haber validado la disponibilidad de stock y materiales para la fecha y hora acordadas.
+3. El Prestador se compromete a cumplir el plazo, la calidad y las normas de seguridad. Los defectos atribuibles serán subsanados por su cuenta antes del pago final.
+4. La tarifa se abona por transferencia contra obra entregada a satisfacción del cliente y factura del Prestador.
+5. No existe relación de dependencia ni exclusividad con SPS BA.
+
+Aceptado digitalmente por {tecnico} el {ts}.`;
+const PRICING_DEFAULT={fletePct:8,imprevistosPct:10};
+const TPL_DEFAULTS={
+ cumplimiento:{nombre:'Cumplimiento (técnico/prestador)',escenario:'Prestador',texto:CONTRATO_DEFAULT},
+ conformidad:{nombre:'Acta de conformidad (obra finalizada)',escenario:'Cliente',texto:
+`ACTA DE CONFORMIDAD DE OBRA — SPS BA
+
+Obra: {obra}   ·   Cliente: {cliente}
+Dirección: {dir}
+Fecha de finalización: {fecha}
+
+Por la presente, el cliente {cliente} deja constancia de que SPS BA — Smart Property Solutions
+ejecutó y entregó el trabajo correspondiente a la obra {obra} a su entera satisfacción y conformidad.
+
+Detalle del trabajo: {detalle}
+Total de la obra: {total}
+
+SPS BA otorga garantía de SEIS (6) meses sobre la mano de obra desde la fecha de la presente acta.
+Quedan excluidos daños por mal uso, humedad sobreviniente o intervención de terceros.
+
+Firman en conformidad,
+
+SPS BA — Smart Property Solutions                 {cliente}`},
+ residencial:{nombre:'Locación de obra · Residencial',escenario:'Cliente',texto:
+`CONTRATO DE LOCACIÓN DE OBRA PRIVADA — SPS BA
+
+Entre SPS BA — Smart Property Solutions (El Contratista) y {cliente} (El Comitente)
+para el inmueble sito en {dir}, se conviene:
+
+1. OBJETO. Ejecución e instalación del trabajo detallado: {detalle}.
+2. PRECIO. Total: {total}. El Comitente abona 65% de adelanto (acopio y reserva de agenda)
+   y 35% al finalizar y firmar el acta de conformidad.
+3. GARANTÍA. 6 meses sobre la mano de obra desde el acta de conformidad.
+4. EXCLUSIONES. Fallas estructurales, filtraciones o humedad preexistentes.
+5. JURISDICCIÓN. Tribunales Ordinarios de la Ciudad Autónoma de Buenos Aires.
+
+Fecha: {fecha}.    SPS BA ___________    {cliente} ___________`},
+ corporativo:{nombre:'Servicios · Corporativo (oficinas/locales)',escenario:'Cliente',texto:
+`CONTRATO DE PRESTACIÓN DE SERVICIOS COMERCIAL — SPS BA
+
+Entre SPS BA (El Proveedor) y {cliente} (La Empresa), para el espacio en {dir}, se acuerda:
+
+1. ALCANCE. Coordinación integral de la mano de obra calificada para: {detalle}.
+2. SEGUROS. Todo el personal cuenta con seguro de Accidentes Personales con cláusula de no repetición.
+   La Empresa queda eximida de responsabilidad laboral directa sobre los subcontratistas.
+3. HORARIOS. Se autoriza trabajo nocturno o de fin de semana para no alterar la actividad comercial.
+4. FACTURACIÓN. Factura Electrónica Tipo C. Total: {total}. Pago por certificación de avance.
+5. GARANTÍA. 6 meses sobre la mano de obra desde la recepción final.
+
+Fecha: {fecha}.    SPS BA ___________    {cliente} ___________`},
+ prestador:{nombre:'Marco de prestador autónomo',escenario:'Prestador',texto:
+`CONTRATO MARCO DE PRESTACIÓN DE SERVICIOS AUTÓNOMOS — SPS BA
+
+Entre SPS BA (La Agencia) y {tecnico} (El Prestador), se acuerda:
+
+1. AUTONOMÍA. El Prestador es trabajador independiente registrado en Monotributo de ARCA.
+   No existe relación de dependencia, subordinación ni exclusividad.
+2. MODALIDAD. La Agencia convoca para obras específicas; el Prestador acepta o rechaza según agenda.
+   Cada trabajo se rige por presupuesto cerrado por m² o tarea.
+3. HERRAMIENTAS Y SEGURIDAD. Herramientas, EPI y seguro de Accidentes Personales propios.
+4. PAGOS. Por transferencia, contra obra entregada a satisfacción y factura del Prestador.
+
+Fecha: {fecha}.    SPS BA ___________    {tecnico} ___________`}
+};
+function fillTpl(text,map){return (text||'').replace(/\{(\w+)\}/g,(m,k)=>map[k]!=null?map[k]:m)}
+function migrate(){
+ if(!S) return;
+ S.convos=S.convos||[];
+ S.clients=S.clients||[];
+ if(!S.counters)S.counters={prod:{PWR:0,SEC:0,AUT:0,BLD:0},obra:0};
+ if(S.counters.client==null)S.counters.client=0;
+ S.fx=S.fx||{rate:FX_DEFAULT};
+ S.pricing=S.pricing||Object.assign({},PRICING_DEFAULT);
+ S.integ=S.integ||{waPhoneId:'',waWaba:'',waToken:'',waWebhook:'',waVerify:'',webUrl:'',webKey:'',webOrigen:'Web',emProv:'',emFrom:'',emKey:''};
+ if(!S.tpls){S.tpls={};Object.keys(TPL_DEFAULTS).forEach(k=>S.tpls[k]={nombre:TPL_DEFAULTS[k].nombre,escenario:TPL_DEFAULTS[k].escenario,texto:TPL_DEFAULTS[k].texto})}
+ if(S.contratoTpl){S.tpls.cumplimiento.texto=S.contratoTpl;}
+ if(!S.contratoTpl) S.contratoTpl=CONTRATO_DEFAULT;
+ (S.users||[]).forEach(u=>{if(u.phone===undefined)u.phone='';if(u.commPct===undefined)u.commPct=(u.role==='vendedor'?6:0)});
+ (S.products||[]).forEach(p=>{if(!p.stock)p.stock='ok';if(!p.unit)p.unit='u'});
+ if(S.counters&&S.counters.prod&&S.counters.prod.MAT==null)S.counters.prod.MAT=0;
+ (S.obras||[]).forEach(o=>{if(o.clientId===undefined)o.clientId=null;if(o.fecha===undefined)o.fecha='';if(o.hora===undefined)o.hora='';if(o.cur===undefined)o.cur='ARS';if(o.commPct===undefined)o.commPct=0;if(o.status==='done'&&!o.doneAt)o.doneAt=(o.fecha&&o.fecha.length>=10&&o.fecha.indexOf('-')===4)?o.fecha:isoToday()});
+ if(!S.pagos)S.pagos={};
+ (S.clients||[]).forEach(c=>{if(!c.actividades){c.actividades=(c.bitacora||[]).map(b=>({id:uid(),tipo:'post',autor:b.autor,rol:b.rol,code:b.code,texto:b.texto,ts:b.ts}))}});
+}
+
+/* ============ SEED ============ */
+function seed(){
+ const P=(cat,name,brand,supplier,mat,mo,factor,notes,unit)=>({id:uid(),code:genCode(cat),cat,name,brand,supplier,mat,mo,factor:factor||2.5,unit:unit||'u',stock:'ok',photo:null,notes:notes||'',createdAt:Date.now()});
+ const s={
+  session:null,
+  counters:{prod:{PWR:0,SEC:0,AUT:0,BLD:0,MAT:0},obra:0,client:0},
+  contratoTpl:CONTRATO_DEFAULT,
+  pricing:Object.assign({},PRICING_DEFAULT),
+  tpls:(()=>{const o={};Object.keys(TPL_DEFAULTS).forEach(k=>o[k]={nombre:TPL_DEFAULTS[k].nombre,escenario:TPL_DEFAULTS[k].escenario,texto:TPL_DEFAULTS[k].texto});return o})(),
+  fx:{rate:FX_DEFAULT},
+  convos:[],
+  clients:[],
+  users:[
+   {code:'SPSBA-2026',role:'admin',name:'Dirección',phone:'',commPct:0},
+   {code:'VENDE-01',role:'vendedor',name:'Vendedor 1',phone:'',commPct:6},
+   {code:'TEC-01',role:'tecnico',name:'Técnico 1',phone:'',commPct:0},
+  ],
+  products:[],
+  obras:[],
+  suppliers:[
+   {rub:'Puntos de carga EV',nm:'ElectroMov',ic:'⚡',ct:'electromov.com.ar · Importación directa, despacho 24h Bs As'},
+   {rub:'Puntos de carga EV',nm:'Scame Argentina (E-Mobility)',ic:'⚡',ct:'emobility.ar · Wallbox BE-W 2.0 / BE-T'},
+   {rub:'Puntos de carga EV',nm:'Novapower',ic:'⚡',ct:'novapower.com.ar · Instalación AMBA, cargadores rápidos'},
+   {rub:'Puntos de carga EV',nm:'Energy Charge',ic:'⚡',ct:'energycharge.com.ar · Instalación CABA hogar/empresa'},
+   {rub:'Puntos de carga EV',nm:'Etia Charge',ic:'⚡',ct:'etiacharge.com · Instalador oficial BYD'},
+   {rub:'Seguridad / CCTV',nm:'FIESA',ic:'🛡️',ct:'fiesa.com.ar · Mayorista oficial Hikvision · Ezviz · ZKTeco · Paradox'},
+   {rub:'Seguridad / CCTV',nm:'M3K Argentina',ic:'🛡️',ct:'Av. Callao 295 p2, CABA · (011) 4373-7400 · info@m3kargentina.com.ar'},
+   {rub:'Seguridad / CCTV',nm:'DigiSet',ic:'🛡️',ct:'Vera 366, Villa Crespo CABA · (011) 4857-3130 · WSP 11 3358-4127'},
+   {rub:'Seguridad / CCTV',nm:'Tanyx',ic:'🛡️',ct:'tanyx.com.ar · Mayorista gremio · WSP +54 9 11 6041-3277'},
+   {rub:'Seguridad / CCTV',nm:'IUARGSA',ic:'🛡️',ct:'iuargsa.com · Hikvision · Dahua · Garnet · WSP +54 9 11 2568-7167'},
+   {rub:'Seguridad / CCTV',nm:'Seguridad Centro',ic:'🛡️',ct:'seguridadcentro.com.ar · Distribuidor oficial Hikvision'},
+   {rub:'Cerraduras / Accesos',nm:'ZKTeco Argentina',ic:'🔐',ct:'zkteco.com.ar · Cerraduras, videoporteros, control de acceso'},
+   {rub:'Cerraduras / Accesos',nm:'SmartDoorLocks',ic:'🔐',ct:'smartdoorlocks.com.ar · Premium Philips · Samsung · Solity · iHub'},
+   {rub:'Cerraduras / Accesos',nm:'Smartlocks',ic:'🔐',ct:'smartlocks.com.ar · Fabricante nacional cerraduras electrónicas'},
+   {rub:'Construcción en seco',nm:'LOCKDUR',ic:'🧱',ct:'Av. de los Constituyentes 4671, Villa Urquiza CABA · Cuenta gremio'},
+  ]
+ };
+ S=s;
+ // products (precios de referencia ARS — EDITAR según mercado)
+ S.products=[
+  P('PWR','Cargador Wallbox Pulsar Plus 7,4 kW','Wallbox','ElectroMov',1350000,260000,2.5,'Tipo 2, app, monofásico. Ideal hogar.'),
+  P('PWR','Cargador Schneider Charge 7,4 kW','Schneider','Novapower',1500000,260000,2.5,'AC residencial, ~USD 1.500.'),
+  P('PWR','Cargador Scame BE-W 2.0 22 kW','Scame','Scame Arg.',1850000,340000,2.4,'Trifásico, Dynamic Power Mgmt.'),
+  P('PWR','Punto de carga comercial AC 22 kW (doble)','Scame','Novapower',3600000,650000,2.3,'Cocheras / edificios / comercios.'),
+  P('PWR','Cable Mode 3 32A 7 kW Tipo 2','ElectroMov','ElectroMov',180000,0,2.6,'Accesorio de carga domiciliaria.'),
+  P('SEC','Kit CCTV Hikvision ColorVu 4 cám 2MP + DVR','Hikvision','FIESA',420000,180000,2.5,'Visión color nocturna, app.'),
+  P('SEC','Cámara WiFi Imou/Ezviz interior','Imou','Tanyx',55000,25000,2.6,'Plug & play, ideal Airbnb.'),
+  P('SEC','Cámara TP-Link Tapo C320 exterior','TP-Link','Tanyx',72000,25000,2.6,'IP66, visión nocturna color.'),
+  P('SEC','Alarma Hikvision AX PRO inalámbrica 8 zonas','Hikvision','DigiSet',480000,150000,2.4,'WiFi + 4G, app Hik-Connect.'),
+  P('SEC','Control de acceso facial ZKTeco','ZKTeco','FIESA',320000,120000,2.5,'Reconocimiento facial + tarjeta.'),
+  P('AUT','Cerradura inteligente Tuya WiFi (huella+facial+app)','Tuya','Import',240000,60000,2.6,'6 en 1, ideal modernizar puerta.'),
+  P('AUT','Cerradura premium push-pull Philips/Samsung','Philips','SmartDoorLocks',650000,90000,2.3,'Apta puerta blindada, premium.'),
+  P('AUT','Videoportero WiFi Hikvision 7"','Hikvision','M3K Argentina',280000,110000,2.5,'Monitor + panel, app móvil.'),
+  P('AUT','Videoportero ZKTeco','ZKTeco','ZKTeco Argentina',300000,110000,2.5,'Línea moderna para edificios.'),
+  P('AUT','WiFi Mesh TP-Link Deco (3 nodos)','TP-Link','Tanyx',220000,60000,2.6,'Cobertura total del hogar.'),
+  P('AUT','Iluminación LED inteligente Tuya (kit)','Tuya','Import',120000,80000,2.7,'Escenas, control por voz/app.'),
+  P('BLD','Tabique durlock (por m²)','Durlock','LOCKDUR',24000,11000,2.2,'Construcción en seco, masillado.','m2'),
+  P('MAT','Cable unipolar 2,5 mm² (por metro)','Genérico','Eléctrico',1200,300,2.4,'Circuitos de iluminación / tomas.','m'),
+  P('MAT','Cable unipolar 4 mm² (por metro)','Genérico','Eléctrico',1900,350,2.4,'Tomas de mayor consumo.','m'),
+  P('MAT','Cable unipolar 6 mm² (por metro)','Genérico','Eléctrico',2800,400,2.4,'Cargador EV / línea dedicada.','m'),
+  P('MAT','Caño corrugado 3/4" (por metro)','Genérico','Eléctrico',650,250,2.5,'Canalización flexible.','m'),
+  P('MAT','Térmica / disyuntor (unidad)','Genérico','Eléctrico',18000,6000,2.3,'Protección de línea.','u'),
+  P('MAT','Placa de yeso 12,5 mm (unidad)','Durlock','LOCKDUR',23000,0,2.2,'Material de construcción en seco.','u'),
+  P('MAT','Perfil montante/solera (por metro)','Barbieri','LOCKDUR',2600,0,2.2,'Estructura de tabique.','m'),
+ ];
+ S.clients=[{id:uid(),code:genClient(),nombre:'Cliente Ejemplo',tipo:'Airbnb / Renta corta',tel:'',email:'',dir:'Palermo, CABA',origen:'Instagram',idioma:'English',notas:'Dueño de 2 unidades para renta corta. Interesado en cargador EV + cerradura smart.',bitacora:[],createdAt:Date.now()}];
+ _save();
+}
+function genClient(){S.counters.client=(S.counters.client||0)+1;return 'CL-'+String(S.counters.client).padStart(4,'0')}
+
+/* ============ CODES ============ */
+function genCode(cat){
+ if(!S.counters) S={counters:{prod:{PWR:0,SEC:0,AUT:0,BLD:0},obra:0}};
+ S.counters.prod[cat]=(S.counters.prod[cat]||0)+1;
+ const pad=String(S.counters.prod[cat]).padStart(4,'0');
+ return cat+'-'+pad;
+}
+function genObra(){S.counters.obra=(S.counters.obra||0)+1;return 'OB-'+new Date().getFullYear()+'-'+String(S.counters.obra).padStart(3,'0')}
+
+const CATS={PWR:{n:'Power · Carga EV',ic:'⚡'},SEC:{n:'Secure · Seguridad',ic:'🛡️'},AUT:{n:'Automate · Smart',ic:'🔐'},BLD:{n:'Build · Obra',ic:'🧱'},MAT:{n:'Materiales · Obra/Eléctrico',ic:'🧰'}};
+const UNITS={u:{n:'Unidad',ab:'u',qlabel:'Cantidad'},m:{n:'Metro',ab:'m',qlabel:'Metros'},m2:{n:'m²',ab:'m²',qlabel:'m²'}};
+function unitOf(p){return UNITS[p&&p.unit?p.unit:'u']||UNITS.u}
+const STATUS={disp:{n:'Disponible',cl:'disp'},work:{n:'Trabajando',cl:'work'},break:{n:'En break',cl:'break'},stop:{n:'Obra parada',cl:'stop'},done:{n:'Finalizado · validado',cl:'done'}};
+
+/* ============ INIT ============ */
+let S=_load(); if(!S||!S.products){seed()} migrate();
+let TAB='home';
+function role(){return S.session?S.session.role:null}
+async function boot(){
+ noPersistCheck();
+ S.session=null;                 // la sesion real la decide Supabase
+ showLogin();
+ if(!sb){ loginError('No se pudo cargar el conector de la nube. Revisá tu internet y recargá.'); return; }
+ try{
+   const {data}=await sb.auth.getSession();
+   if(data&&data.session){ await hydrateAndShow(); }
+ }catch(e){ console.error('boot',e); }
+}
+function noPersistCheck(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return false}catch(e){noPersist=true;return true}}
+
+/* ============ AUTH ============ */
+async function doLogin(){
+ const em=(document.getElementById('loginEmail')||{}).value;
+ const pw=(document.getElementById('loginPass')||{}).value;
+ const btn=document.getElementById('loginBtn');
+ loginError('');
+ const email=(em||'').trim();
+ if(!email||!pw){ loginError('Completá email y contraseña.'); return; }
+ if(!sb){ loginError('No se pudo conectar con el servidor. Revisá tu internet.'); return; }
+ if(btn){ btn.disabled=true; btn.textContent='Ingresando…'; }
+ try{
+   const {error}=await sb.auth.signInWithPassword({email,password:pw});
+   if(error){ loginError('Email o contraseña incorrectos.'); if(btn){btn.disabled=false;btn.textContent='Ingresar';} return; }
+   await hydrateAndShow();
+ }catch(e){ console.error('login',e); loginError('Error de conexión. Probá de nuevo.'); }
+ if(btn){ btn.disabled=false; btn.textContent='Ingresar'; }
+}
+async function logout(){ try{ if(sb) await sb.auth.signOut(); }catch(e){} S.session=null; CLOUD.org_id=null; CLOUD.ready=false; var a=document.getElementById('app'),l=document.getElementById('login'),le=document.getElementById('loginEmail'),lp=document.getElementById('loginPass'); if(a)a.style.display='none'; if(l)l.style.display='flex'; if(le)le.value=''; if(lp)lp.value=''; loginError(''); TAB='home'; }
+function showApp(){
+ document.getElementById('login').style.display='none';
+ document.getElementById('app').style.display='flex';
+ document.getElementById('whoName').textContent=S.session.name;
+ const r=document.getElementById('whoRole');r.textContent=role();r.className='chip'+(role()==='vendedor'?' v':role()==='tecnico'?' t':'');
+ TAB = 'home';
+ buildNav();render();
+}
+
+/* ============ NAV ============ */
+const NAVS={
+ admin:[['home','Inicio','◧'],['cli','Clientes','◔'],['obras','Obras','▦'],['presu','Presup.','◰'],['agenda','Agenda','🗓'],['set','Ajustes','⚙']],
+ vendedor:[['home','Inicio','◧'],['cli','Clientes','◔'],['obras','Obras','▦'],['presu','Presup.','◰'],['agenda','Agenda','🗓']],
+ tecnico:[['home','Inicio','◧'],['conv','Convoc.','🔔'],['agenda','Agenda','🗓'],['obras','Obras','▦'],['cli','Clientes','◔']],
+};
+function buildNav(){
+ const el=document.getElementById('navIn');el.innerHTML='';
+ const pend = S.convos.filter(c=>c.status==='pend' && (role()!=='tecnico'||sameTec(c))).length;
+ NAVS[role()].forEach(([k,l,ic])=>{
+  const b=document.createElement('button');b.className=k===TAB?'on':'';
+  const badge = (k==='conv'&&pend) ? `<span style="position:absolute;top:4px;right:calc(50% - 20px);background:var(--orange);color:#fff;font-size:9px;font-weight:700;min-width:15px;height:15px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 3px">${pend}</span>` : '';
+  b.style.position='relative';
+  b.innerHTML=`${badge}<span class="ic">${ic}</span>${l}`;b.onclick=()=>{TAB=k;buildNav();render()};el.appendChild(b);
+ });
+}
+function sameTec(c){return c.tecnico===S.session.name||c.tecnico===S.session.code}
+
+/* ============ RENDER ROUTER ============ */
+function render(){
+ const m=document.getElementById('main');
+ const banner = noPersist ? `<div class="banner">⚠ Esta vista no guarda datos de forma permanente. Descargá el archivo y abrilo desde el navegador del celular para que se guarde todo (fotos, productos, obras).</div>`:'';
+ let html=banner;
+ if(TAB==='home') html+=viewHome();
+ else if(TAB==='obras') html+=viewObras();
+ else if(TAB==='cat') html+=viewCat();
+ else if(TAB==='presu') html+=viewPresu();
+ else if(TAB==='prov') html+=viewProv();
+ else if(TAB==='conv') html+=viewConv();
+ else if(TAB==='cli') html+=viewCli();
+ else if(TAB==='agenda') html+=viewAgenda();
+ else if(TAB==='contr') html+=viewContratos();
+ else if(TAB==='nomina') html+=viewNomina();
+ else if(TAB==='leads') html+=viewLeads();
+ else if(TAB==='set') html+=viewSet();
+ m.innerHTML=html;
+}
+
+/* ============ HOME / DASHBOARD ============ */
+function go(t){TAB=t;buildNav();render()}
+function remindersHTML(){
+ const now=Date.now();const items=[];
+ (S.clients||[]).forEach(c=>{(c.actividades||[]).forEach(a=>{
+   if(a.tipo==='tarea'&&!a.hecha)items.push({cid:c.id,cli:c.nombre,ic:'✅',titulo:a.titulo,ts:a.venceTs});
+   if(a.tipo==='evento'){let ts=null;try{ts=new Date((a.fecha||'')+'T'+(a.hora||'09:00')).getTime()}catch(e){}items.push({cid:c.id,cli:c.nombre,ic:'📅',titulo:a.titulo,ts})}
+ })});
+ if(!items.length)return '';
+ items.sort((a,b)=>(a.ts||Infinity)-(b.ts||Infinity));
+ const show=items.slice(0,6);const overCount=items.filter(i=>i.ts&&i.ts<now).length;
+ return `<div class="section-h" style="margin-top:22px"><h2 style="font-size:17px">🔔 Recordatorios y reintentos${overCount?` <span style="font-size:12px;color:var(--red)">· ${overCount} vencido(s)</span>`:''}</h2></div>
+  <div class="grid">${show.map(i=>{const over=i.ts&&i.ts<now;return `<div class="card" style="padding:12px;border-left:3px solid ${over?'var(--red)':'var(--orange)'};cursor:pointer" onclick="openClient('${i.cid}')"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div style="font-weight:600;font-size:13.5px">${i.ic} ${esc(i.titulo)}</div><div class="muted" style="font-size:11.5px">${esc(i.cli)}</div></div><div class="mono" style="font-size:11px;color:${over?'var(--red)':'var(--grey)'};text-align:right;white-space:nowrap">${i.ts?new Date(i.ts).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})+(over?' · vencido':''):'sin fecha'}</div></div></div>`}).join('')}</div>`;
+}
+function hubHTML(){
+ const a=[['◔','Clientes',"go('cli')"]];if(role()!=='tecnico')a.push(['📥','Leads'+((typeof LEADS!=='undefined'&&LEADS.length)?' · '+LEADS.length:''),"openLeads()"]);
+ if(role()!=='tecnico'){a.push(['◰','Presupuesto',"go('presu')"]);a.push(['▤','Catálogo',"go('cat')"]);a.push(['📄','Contratos',"go('contr')"])}
+ a.push(['◍','Proveedores',"go('prov')"]);
+ a.push(['🗓','Agenda',"go('agenda')"]);if(role()==='admin')a.push(['🧾','Nómina',"go('nomina')"]);
+ return `<div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">${a.map(([ic,l,f])=>`<button class="card" style="padding:13px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer" onclick="${f}"><span style="font-size:20px">${ic}</span><span style="font-size:11px;font-weight:600">${l}</span></button>`).join('')}</div>`;
+}
+function viewHome(){
+ const obras=S.obras, activas=obras.filter(o=>o.status!=='done').length;
+ const prods=S.products.length;
+ // potential margin from active obras
+ let gan=0; obras.filter(o=>o.status!=='done').forEach(o=>{const t=obraTotals(o);gan+=t.ganancia});
+ const recientes=[...obras].reverse().slice(0,4);
+ const star=S.products.filter(p=>p.cat==='PWR').slice(0,3);
+ return `
+ <div class="eyebrow">Panel ${role()==='admin'?'de Dirección':'comercial'}</div>
+ <div class="section-h"><h2>Hola, ${S.session.name.split(' ')[0]} 👋</h2></div>
+ <div class="kpis">
+   <div class="kpi"><div class="l">Obras activas</div><div class="v">${activas}</div></div>
+   <div class="kpi"><div class="l">Productos</div><div class="v">${prods}</div></div>
+   <div class="kpi"><div class="l">${role()==='admin'?'Ganancia en curso':'Obras totales'}</div><div class="v o">${role()==='admin'?fmt(gan):obras.length}</div></div>
+ </div>
+ ${hubHTML()}
+ ${saldoCardHTML()}
+ ${remindersHTML()}
+ <div class="section-h" style="margin-top:22px"><h2 style="font-size:17px">⚡ Producto estrella · Puntos de carga</h2><button class="btn ghost sm" onclick="TAB='cat';buildNav();render()">Ver catálogo</button></div>
+ <div class="grid">${star.map(prodRow).join('')||'<div class="muted">Sin productos.</div>'}</div>
+ ${role()==='admin'?procesoBoard():''}
+ <div class="section-h" style="margin-top:22px"><h2 style="font-size:17px">Obras recientes</h2><button class="btn orange sm" onclick="newObra()">+ Nueva obra</button></div>
+ <div class="grid">${recientes.length?recientes.map(obraCard).join(''):emptyBox('▦','Todavía no hay obras cargadas')}</div>`;
+}
+
+/* ============ CATÁLOGO ============ */
+function viewCat(){
+ const isAdmin=role()==='admin';
+ const groups=['PWR','SEC','AUT','BLD','MAT'];
+ let html=`<div class="section-h"><h2>Catálogo</h2>${isAdmin?'<button class="btn orange sm" onclick="newProduct()">+ Nuevo producto</button>':''}</div>`;
+ groups.forEach(g=>{
+  const items=S.products.filter(p=>p.cat===g);if(!items.length)return;
+  html+=`<div class="eyebrow" style="margin-top:16px">${CATS[g].ic} ${CATS[g].n}</div><div class="grid">${items.map(prodRow).join('')}</div>`;
+ });
+ return html;
+}
+function prodRow(p){
+ const sale=(p.mat+p.mo)*p.factor;const u=unitOf(p);
+ const admin=role()==='admin';
+ return `<div class="prod" onclick="${admin?`editProduct('${p.id}')`:`viewProduct('${p.id}')`}">
+   <div class="ph">${p.photo?`<img src="${p.photo}">`:CATS[p.cat].ic}</div>
+   <div class="info"><div class="nm">${p.name}</div>
+     <div class="meta"><span class="code">${p.code}</span><span>${p.brand}</span>${p.unit&&p.unit!=='u'?`<span class="pill cat">por ${u.ab}</span>`:''}<span class="st ${STOCK[p.stock||'ok'].cl}" style="padding:3px 7px;font-size:10px"><span class="dot"></span>${STOCK[p.stock||'ok'].n}</span>${admin?`<span class="pill">x${p.factor}</span>`:''}</div></div>
+   <div class="price"><div class="v">${fmt(sale)}${p.unit&&p.unit!=='u'?`<span style="font-size:11px;color:var(--grey)">/${u.ab}</span>`:''}</div>${admin?`<div class="c">costo ${fmt(p.mat+p.mo)}</div>`:`<div class="c">${p.unit&&p.unit!=='u'?'por '+u.ab:'instalado'}</div>`}</div>
+ </div>`;
+}
+function viewProduct(id){const p=S.products.find(x=>x.id===id);const sale=(p.mat+p.mo)*p.factor;
+ openModal(p.name,`
+  <div class="ph" style="width:100%;height:170px;border-radius:12px;margin-bottom:12px">${p.photo?`<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:`<div style="height:170px;display:flex;align-items:center;justify-content:center;font-size:46px;background:var(--line-2);border-radius:12px">${CATS[p.cat].ic}</div>`}</div>
+  <div class="meta" style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span class="code">${p.code}</span><span class="pill cat">${CATS[p.cat].ic} ${p.brand}</span></div>
+  <p class="muted" style="font-size:13px">${p.notes||''}</p>
+  <div class="kpi" style="margin-top:10px"><div class="l">Precio instalado</div><div class="v o">${fmt(sale)}</div></div>
+ `,[{t:'Cerrar',c:'ghost',f:'closeModal()'},{t:'Agregar a presupuesto',c:'orange',f:`addToPresu('${p.id}');closeModal()`}]);
+}
+
+/* product add/edit (admin) */
+function productForm(p){
+ const e=p||{cat:'PWR',name:'',brand:'',supplier:'',mat:0,mo:0,factor:2.5,unit:'u',photo:null,notes:''};
+ const sups=[...new Set(S.suppliers.map(s=>s.nm))];
+ return `
+ <div class="two">
+   <div class="field"><label>Categoría</label>
+     <select class="inp" id="f_cat">${Object.keys(CATS).map(k=>`<option value="${k}" ${e.cat===k?'selected':''}>${CATS[k].ic} ${CATS[k].n}</option>`).join('')}</select></div>
+   <div class="field"><label>Unidad de medida</label><select class="inp" id="f_unit">${Object.keys(UNITS).map(k=>`<option value="${k}" ${(e.unit||'u')===k?'selected':''}>${UNITS[k].n}</option>`).join('')}</select></div>
+ </div>
+ <div class="field"><label>Nombre del producto / material</label><input class="inp" id="f_name" value="${esc(e.name)}" placeholder="Ej.: Cable 6 mm² · Cargador Wallbox"></div>
+ <div class="two">
+   <div class="field"><label>Marca / tipo</label><input class="inp" id="f_brand" value="${esc(e.brand)}" placeholder="Wallbox / 6 mm²"></div>
+   <div class="field"><label>Proveedor</label><input class="inp" id="f_sup" list="suplist" value="${esc(e.supplier)}" placeholder="FIESA"><datalist id="suplist">${sups.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+ </div>
+ <div class="two">
+   <div class="field"><label>Costo materiales (por unidad/metro)</label><input class="inp" type="number" id="f_mat" value="${e.mat}"></div>
+   <div class="field"><label>Costo mano de obra</label><input class="inp" type="number" id="f_mo" value="${e.mo}"></div>
+ </div>
+ <div class="two">
+   <div class="field"><label>Margen (x2 mín · x3 máx)</label>
+     <div class="range-row"><input type="range" id="f_factor" min="2" max="3" step="0.1" value="${e.factor}" oninput="facOut()"><span class="val" id="facVal">x${e.factor}</span></div></div>
+   <div class="field"><label>Disponibilidad de stock</label><select class="inp" id="f_stock">${Object.keys(STOCK).map(k=>`<option value="${k}" ${(e.stock||'ok')===k?'selected':''}>${STOCK[k].n}</option>`).join('')}</select></div>
+ </div>
+ <div class="muted" id="facHelp" style="font-size:11.5px;margin:-4px 0 4px"></div>
+ <div class="field"><label>Notas</label><textarea class="inp" id="f_notes" placeholder="Detalle técnico, ideal para...">${esc(e.notes)}</textarea></div>
+ <div class="field"><label>Foto del producto</label>
+   <div class="photo-grid" id="prodPhotoWrap">${e.photo?onePhoto(e.photo):''}
+     <label class="add-photo">📷<span>Tomar / subir</span><input type="file" accept="image/*" capture="environment" onchange="prodPhoto(this)"></label>
+   </div>
+ </div>`;
+}
+let _editId=null,_prodPhoto=null;
+function newProduct(){_editId=null;_prodPhoto=null;openModal('Nuevo producto',productForm(null),[{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Guardar producto',c:'orange',f:'saveProduct()'}]);setTimeout(facOut,30)}
+function editProduct(id){const p=S.products.find(x=>x.id===id);_editId=id;_prodPhoto=p.photo||null;
+ openModal('Editar producto',productForm(p),[{t:'Eliminar',c:'danger',f:`delProduct('${id}')`},{t:'Guardar',c:'orange',f:'saveProduct()'}]);setTimeout(facOut,30)}
+function facOut(){const v=document.getElementById('f_factor').value;document.getElementById('facVal').textContent='x'+v;
+ const mat=+document.getElementById('f_mat').value||0,mo=+document.getElementById('f_mo').value||0;const base=mat+mo;const sale=base*v;
+ document.getElementById('facHelp').innerHTML=`Costo ${fmt(base)} → <b>Venta ${fmt(sale)}</b> · Ganancia bruta ${fmt(sale-base)} (cubre comisión + imprevistos)`;}
+function prodPhoto(inp){if(!inp.files[0])return;readPhoto(inp.files[0],d=>{_prodPhoto=d;
+ document.getElementById('prodPhotoWrap').querySelectorAll('.pcell').forEach(x=>x.remove());
+ const w=document.getElementById('prodPhotoWrap');w.insertAdjacentHTML('afterbegin',onePhoto(d));});}
+function onePhoto(d){return `<div class="pcell"><img src="${d}"><button class="rm" onclick="this.parentElement.remove();_prodPhoto=null">✕</button></div>`}
+function saveProduct(){
+ const get=id=>document.getElementById(id).value;
+ const name=get('f_name').trim();if(!name){alert('Poné un nombre');return}
+ const cat=get('f_cat'),mat=+get('f_mat')||0,mo=+get('f_mo')||0,factor=+get('f_factor'),stock=get('f_stock'),unit=get('f_unit');
+ if(_editId){const p=S.products.find(x=>x.id===_editId);Object.assign(p,{name,cat,brand:get('f_brand').trim(),supplier:get('f_sup').trim(),mat,mo,factor,stock,unit,notes:get('f_notes').trim(),photo:_prodPhoto});}
+ else{S.products.push({id:uid(),code:genCode(cat),cat,name,brand:get('f_brand').trim(),supplier:get('f_sup').trim(),mat,mo,factor,stock,unit,notes:get('f_notes').trim(),photo:_prodPhoto,createdAt:Date.now()});}
+ _save();closeModal();render();
+}
+function delProduct(id){if(!confirm('¿Eliminar este producto?'))return;S.products=S.products.filter(x=>x.id!==id);_save();closeModal();render()}
+
+/* ============ PRESUPUESTO ============ */
+let CART=[]; // {productId, qty}
+function viewPresu(){
+ const lines=CART.map(c=>{const p=S.products.find(x=>x.id===c.productId);return{p,qty:c.qty}}).filter(l=>l.p);
+ const totals=cartTotals();
+ const admin=role()==='admin';
+ return `
+ <div class="section-h"><h2>Presupuesto</h2><button class="btn ghost sm" onclick="pickProduct()">+ Agregar producto</button></div>
+ ${lines.length?'':emptyBox('◰','Agregá productos del catálogo para armar el presupuesto')}
+ <div class="grid">${lines.map(l=>presuLine(l.p,l.qty)).join('')}</div>
+ ${lines.length?`
+   <div class="card pad" style="margin-top:14px">
+     ${admin?`<div class="field"><label>Comisión de vendedor (la define la Dirección por vendedor)</label>
+       <div class="range-row"><input type="range" id="commPct" min="0" max="15" step="1" value="${CART.commPct||0}" oninput="setComm(this.value)"><span class="val" id="commVal">${CART.commPct||0}%</span></div></div>
+     <div class="intbox" id="intbox">${intboxHTML(totals)}</div>`:`<div class="kpi" style="margin-top:0"><div class="l">Total al cliente</div><div class="v o">${fmt(totals.sale)}</div></div>`}
+     <div class="two" style="margin-top:12px">
+       <button class="btn ghost" onclick="clearCart()">Vaciar</button>
+       <button class="btn orange" onclick="buildPresu()">📑 Generar presupuesto</button>
+     </div>
+   </div>`:''}`;
+}
+function presuLine(p,qty){const sale=(p.mat+p.mo)*p.factor;const u=unitOf(p);
+ return `<div class="prod">
+   <div class="ph">${p.photo?`<img src="${p.photo}">`:CATS[p.cat].ic}</div>
+   <div class="info"><div class="nm">${p.name}</div><div class="meta"><span class="code">${p.code}</span><span>${fmt(sale)} /${u.ab}</span></div>
+     <div style="display:flex;align-items:center;gap:6px;margin-top:7px">
+       <button class="btn ghost sm" style="padding:4px 9px" onclick="qty('${p.id}',-1)">−</button>
+       <input class="inp" type="number" inputmode="decimal" value="${qty}" min="0" step="${p.unit==='u'?1:0.5}" onchange="setQty('${p.id}',this.value)" style="width:64px;text-align:center;padding:6px 4px;font-weight:600">
+       <span class="muted" style="font-size:11px">${u.qlabel}</span>
+       <button class="btn ghost sm" style="padding:4px 9px" onclick="qty('${p.id}',1)">+</button>
+       <button class="btn ghost sm" style="margin-left:auto;color:var(--red);border-color:#f1d4cf" onclick="qty('${p.id}',-999999)">Quitar</button>
+     </div></div>
+   <div class="price"><div class="v">${fmt(sale*qty)}</div></div>
+ </div>`;
+}
+function pickProduct(){
+ const cats=['PWR','SEC','AUT','BLD','MAT'];
+ let list='';cats.forEach(g=>{const items=S.products.filter(p=>p.cat===g);if(!items.length)return;list+=`<div class="eyebrow" style="margin-top:10px">${CATS[g].ic} ${CATS[g].n}</div><div class="grid">`+items.map(p=>{const u=unitOf(p);return `<div class="prod" onclick="addToPresu('${p.id}')"><div class="ph">${p.photo?`<img src="${p.photo}">`:CATS[p.cat].ic}</div><div class="info"><div class="nm">${p.name}</div><div class="meta"><span class="code">${p.code}</span><span>${fmt((p.mat+p.mo)*p.factor)} /${u.ab}</span></div></div><div class="price"><div class="btn orange sm">+</div></div></div>`}).join('')+`</div>`});
+ openModal('Agregar producto / material',`${list}`,[{t:'Listo',c:'ghost',f:'closeModal()'}]);
+}
+function setQty(id,v){v=parseFloat(v);const c=CART.find(x=>x.productId===id);if(!c)return;if(isNaN(v)||v<=0){CART=CART.filter(x=>x.productId!==id)}else{c.qty=v}render()}
+function addToPresu(id){const ex=CART.find(c=>c.productId===id);if(ex)ex.qty++;else CART.push({productId:id,qty:1});if(TAB!=='presu'){TAB='presu';buildNav()}render();const mb=document.getElementById('mBody');if(mb&&document.getElementById('mbg').classList.contains('on')){}}
+function qty(id,d){const c=CART.find(x=>x.productId===id);if(!c)return;c.qty+=d;if(c.qty<1)CART=CART.filter(x=>x.productId!==id);render()}
+function setComm(v){CART.commPct=+v;document.getElementById('commVal').textContent=v+'%';if(role()==='admin')document.getElementById('intbox').innerHTML=intboxHTML(cartTotals())}
+function clearCart(){CART=[];CART.commPct=0;render()}
+function cartTotals(){let mat=0,mo=0,sale=0;CART.forEach(c=>{const p=S.products.find(x=>x.id===c.productId);if(!p)return;mat+=p.mat*c.qty;mo+=p.mo*c.qty;sale+=(p.mat+p.mo)*p.factor*c.qty});
+ const pr=S.pricing||PRICING_DEFAULT;
+ const flete=mat*(pr.fletePct||0)/100;const imprev=mat*(pr.imprevistosPct||0)/100;
+ const base=mat+mo;const costoInt=base+flete+imprev;
+ const comm=sale*(CART.commPct||0)/100;const ganancia=sale-costoInt-comm;
+ return{mat,mo,base,flete,imprev,costoInt,sale,comm,ganancia,factor:base?(sale/base):0,sena:sale*0.65,saldo:sale*0.35}}
+function intboxHTML(t){const pr=S.pricing||PRICING_DEFAULT;return `
+  <div class="row"><span class="l">Materiales / equipo</span><span class="v">${fmt(t.mat)}</span></div>
+  <div class="row"><span class="l">Flete (${pr.fletePct||0}% s/materiales)</span><span class="v">${fmt(t.flete)}</span></div>
+  <div class="row"><span class="l">Imprevistos materiales ${pr.imprevistosPct||0}% · interno</span><span class="v">${fmt(t.imprev)}</span></div>
+  <div class="row"><span class="l">Mano de obra</span><span class="v">${fmt(t.mo)}</span></div>
+  <div class="row"><span class="l">Costo interno total</span><span class="v">${fmt(t.costoInt)}</span></div>
+  <div class="row big"><span class="l">PRECIO AL CLIENTE</span><span class="v">${fmt(t.sale)}</span></div>
+  ${t.comm>0?`<div class="row cut"><span class="l">− Comisión vendedor</span><span class="v">−${fmt(t.comm)}</span></div>`:''}
+  <div class="row win big"><span class="l">Ganancia neta de la empresa</span><span class="v">${fmt(t.ganancia)}</span></div>
+  <div class="row"><span class="l">Seña 65% / Saldo 35%</span><span class="v">${fmt(t.sena)} / ${fmt(t.saldo)}</span></div>`;
+}
+
+/* presupuesto cliente */
+let _lastObraId=null;
+function buildPresu(){
+ const lines=CART.map(c=>{const p=S.products.find(x=>x.id===c.productId);return{p,qty:c.qty,sub:(p.mat+p.mo)*p.factor*c.qty,unit:(p.mat+p.mo)*p.factor}}).filter(l=>l.p);
+ if(!lines.length){alert('Agregá productos');return}
+ const vends=S.users.filter(u=>u.role==='vendedor');
+ openModal('Datos del presupuesto',`
+  <div class="field"><label>Cliente (ficha)</label><select class="inp" id="pc_client" onchange="presuClientPick()"><option value="">— Sin ficha / cargar manual —</option>${S.clients.map(c=>`<option value="${c.id}">${esc(c.nombre)} (${c.code})</option>`).join('')}</select></div>
+  <button class="btn ghost sm full" style="margin:-4px 0 6px" onclick="newClient(function(id){closeModal();buildPresu();setTimeout(()=>{const s=document.getElementById('pc_client');if(s){s.value=id;presuClientPick()}},60)})">+ Crear ficha de cliente</button>
+  <div class="field"><label>Nombre (si no tiene ficha)</label><input class="inp" id="pc_cli" placeholder="Nombre / Razón social"></div>
+  <div class="field"><label>Dirección de la obra</label><input class="inp" id="pc_dir" placeholder="Calle, número, localidad"></div>
+  ${role()==='admin'?`<div class="field"><label>Vendedor (acredita comisión)</label><select class="inp" id="pc_vend"><option value="">— Sin vendedor —</option>${vends.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${v.commPct||0}%</option>`).join('')}</select></div>`:`<div class="muted" style="font-size:11.5px;margin:-2px 0 10px">📌 Esta obra acreditará la comisión a <b>${esc(S.session.name)}</b> (${vendCommPct(S.session.name)}%).</div>`}
+  <div class="field"><label>Moneda del presupuesto</label><select class="inp" id="pc_cur"><option value="ARS">Pesos argentinos (ARS)</option><option value="USD">Dólares (USD · TC $${S.fx.rate})</option></select></div>
+  <div class="two"><div class="field"><label>Validez (días)</label><input class="inp" type="number" id="pc_val" value="10"></div>
+  <div class="field"><label>Plazo (días)</label><input class="inp" type="number" id="pc_pla" value="7"></div></div>`,
+  [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Ver presupuesto',c:'orange',f:'showPresu()'}]);
+}
+let _presuClientId=null,_presuCur='ARS',_presuCli='',_presuDir='',_presuVendedor='';
+function showPresu(){
+ const clientId=document.getElementById('pc_client').value||null;_presuClientId=clientId;
+ const c=clientId?clientById(clientId):null;
+ const cli=(c?c.nombre:document.getElementById('pc_cli').value.trim())||'[Cliente]';
+ const dir=document.getElementById('pc_dir').value.trim()||(c&&c.dir)||'[Dirección de la obra]';
+ const cur=document.getElementById('pc_cur').value;const rate=S.fx.rate||FX_DEFAULT;
+ _presuCli=cli;_presuDir=dir;_presuCur=cur;
+ const vSel=document.getElementById('pc_vend');_presuVendedor=vSel?vSel.value:(role()==='vendedor'?S.session.name:'');
+ const val=+document.getElementById('pc_val').value||10,pla=+document.getElementById('pc_pla').value||7;
+ const lines=CART.map(x=>{const p=S.products.find(y=>y.id===x.productId);return{p,qty:x.qty,unit:(p.mat+p.mo)*p.factor,sub:(p.mat+p.mo)*p.factor*x.qty}}).filter(l=>l.p);
+ const total=lines.reduce((a,l)=>a+l.sub,0);const sena=total*0.65,saldo=total-sena;
+ const nro='P-'+new Date().getFullYear()+'-'+String(Math.floor(1000+Math.random()*9000));
+ const M=v=>fmtCur(v,cur,rate);
+ const html=`<div class="pp" id="ppPaper">
+   <div class="pp-top"><div class="logo"><div class="mark"><b>SPS</b><span>BA</span></div><div class="txt"><b>SPS BA</b><small>Smart Property Solutions</small></div></div>
+     <div class="pp-meta"><div>PRESUPUESTO</div><div class="n">${nro}</div><div>${today()}</div>${cur==='USD'?`<div style="font-size:9px;color:var(--orange-d)">TC $${rate}/US$</div>`:''}</div></div>
+   <div class="pp-cli"><div><span>Cliente</span>${esc(cli)}</div><div><span>Obra</span>${esc(dir)}</div></div>
+   <table class="ppt"><tr><th>Producto / servicio</th><th>Cant.</th><th>Unit.</th><th>Subtotal</th></tr>
+   ${lines.map(l=>`<tr><td>${esc(l.p.name)}<div class="muted" style="font-size:10px">${l.p.code} · ${esc(l.p.brand)}</div></td><td>${l.qty}${l.p.unit&&l.p.unit!=='u'?' '+unitOf(l.p).ab:''}</td><td class="amt">${M(l.unit)}</td><td class="amt">${M(l.sub)}</td></tr>`).join('')}
+   <tr class="tot"><td colspan="3">TOTAL LLAVE EN MANO</td><td class="amt">${M(total)}</td></tr></table>
+   <div class="pp-pay"><div class="b"><div class="k">Seña 65% — al aceptar</div><div class="v">${M(sena)}</div></div><div class="b"><div class="k">Saldo 35% — al finalizar</div><div class="v">${M(saldo)}</div></div></div>
+   <ul class="pp-cond"><li>Valores en ${cur==='USD'?'dólares (USD)':'pesos argentinos (ARS)'}.${cur==='USD'?' Tipo de cambio de referencia: $'+rate+' por US$.':''} Presupuesto válido por ${val} días.</li><li>Plazo estimado de ejecución: ${pla} días hábiles. Garantía 6 meses sobre mano de obra.</li><li>SPS BA · Build · Secure · Power · Automate · CABA + GBA.</li></ul>
+ </div>`;
+ PRESU_TXT=presuText(cli,dir,nro,lines,total,sena,saldo,val,pla,cur,rate);
+ const foot=[{t:'Crear obra',c:'ghost',f:'crearObraDesdePresu()'},{t:'Copiar',c:'ghost',f:'copyPresu()'},{t:'Imprimir / PDF',c:'orange',f:'printPresu()'}];
+ openModal('Presupuesto · '+nro,html,foot);
+}
+let PRESU_TXT='';
+function presuText(cli,dir,nro,lines,total,sena,saldo,val,pla,cur,rate){const M=v=>fmtCur(v,cur,rate);
+ return `SPS BA · Smart Property Solutions\nPRESUPUESTO ${nro} · ${today()}${cur==='USD'?' · TC $'+rate+'/US$':''}\n\nCliente: ${cli}\nObra: ${dir}\n\n`+
+ lines.map(l=>`• ${l.p.name} (${l.p.code}) x${l.qty} — ${M(l.sub)}`).join('\n')+
+ `\n------------------------------------------\nTOTAL LLAVE EN MANO: ${M(total)}\nSeña 65%: ${M(sena)}  |  Saldo 35%: ${M(saldo)}\n\nValores en ${cur}. Válido ${val} días · Plazo ${pla} días hábiles · Garantía 6 meses.\nBuild · Secure · Power · Automate · CABA + GBA`;
+}
+function copyPresu(){navigator.clipboard&&navigator.clipboard.writeText(PRESU_TXT).then(()=>toast('Copiado')).catch(()=>{const t=document.createElement('textarea');t.value=PRESU_TXT;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copiado')})}
+function printPresu(){const a=document.getElementById('printArea');a.innerHTML=document.getElementById('ppPaper').outerHTML;a.style.display='block';window.print();setTimeout(()=>{a.style.display='none'},400)}
+function crearObraDesdePresu(){const o=mkObra(_presuCli,_presuDir);o.items=CART.map(c=>({productId:c.productId,qty:c.qty}));o.clientId=_presuClientId||null;o.cur=_presuCur||'ARS';
+ // Asignar vendedor automáticamente y comisión desde el perfil
+ if(role()==='vendedor'){o.vendedor=S.session.name;o.commPct=vendCommPct(S.session.name)}
+ else if(role()==='admin'){o.vendedor=_presuVendedor||'';o.commPct=o.vendedor?vendCommPct(o.vendedor):(CART.commPct||0)}
+ else{o.commPct=CART.commPct||0}
+ S.obras.push(o);_save();CART=[];closeModal();TAB='obras';buildNav();render();toast('Obra creada · vendedor: '+(o.vendedor||'sin asignar'))}
+
+/* ============ OBRAS / CRM ============ */
+function mkObra(cli,dir){return{id:uid(),code:genObra(),cliente:cli||'',dir:dir||'',clientId:null,cur:'ARS',commPct:0,fecha:'',hora:'',vendedor:'',tecnico:'',status:'disp',items:[],etapas:defEtapas(),fotos:[],createdAt:Date.now()}}
+function defEtapas(){return['Relevamiento','Compra de materiales','Instalación','Pruebas / puesta en marcha','Validación final'].map(n=>({name:n,done:false}))}
+function obraTotals(o){let mat=0,mo=0,sale=0;(o.items||[]).forEach(it=>{const p=S.products.find(x=>x.id===it.productId);if(!p)return;mat+=p.mat*it.qty;mo+=p.mo*it.qty;sale+=(p.mat+p.mo)*p.factor*it.qty});return{mat,mo,base:mat+mo,sale,ganancia:sale-(mat+mo)}}
+function commForObra(o){return obraTotals(o).sale*((o.commPct||0)/100)}
+function obraClientName(o){return (o.clientId&&clientName(o.clientId))||o.cliente||''}
+function earningsVendedor(name){const items=[];let total=0,paid=0;const P=S.pagos||{};S.obras.filter(o=>o.status==='done'&&o.vendedor===name).forEach(o=>{const amt=commForObra(o);if(amt<=0)return;const isPaid=!!P['v:'+o.id];total+=amt;if(isPaid)paid+=amt;items.push({code:o.code,client:obraClientName(o),amount:amt,paid:isPaid})});return{total,paid,pending:total-paid,items}}
+function earningsTecnico(name){const items=[];let total=0,paid=0;const P=S.pagos||{};S.convos.filter(c=>c.status==='acc'&&c.tecnico===name).forEach(c=>{const o=S.obras.find(x=>x.id===c.obraId);if(o&&o.status==='done'){if(!(c.tarifa>0))return;const isPaid=!!P['t:'+c.id];total+=c.tarifa;if(isPaid)paid+=c.tarifa;items.push({code:o.code,client:obraClientName(o),amount:c.tarifa,paid:isPaid})}});return{total,paid,pending:total-paid,items}}
+function saldoCardHTML(){
+ if(role()==='vendedor')return saldoBox('Mis comisiones',earningsVendedor(S.session.name),'comisión generada','La comisión es tu % sobre el total de cada obra finalizada en la que sos el vendedor asignado.');
+ if(role()==='tecnico')return saldoBox('Mis honorarios',earningsTecnico(S.session.name),'trabajo finalizado','Se acredita la tarifa de cada convocatoria aceptada cuya obra quedó finalizada.');
+ if(role()==='admin')return teamSaldoHTML();
+ return '';
+}
+function teamSaldoHTML(){
+ const vends=S.users.filter(u=>u.role==='vendedor'),tecs=S.users.filter(u=>u.role==='tecnico');
+ let totC=0,totH=0,net=0;
+ const vRows=vends.map(v=>{const e=earningsVendedor(v.name);totC+=e.total;return{name:v.name,comm:v.commPct||0,total:e.total}});
+ const tRows=tecs.map(t=>{const e=earningsTecnico(t.name);totH+=e.total;return{name:t.name,total:e.total}});
+ S.obras.filter(o=>o.status==='done').forEach(o=>{const t=obraTotals(o);net+=t.sale-t.base-commForObra(o)});
+ const huerf=S.obras.filter(o=>o.status==='done'&&(!o.vendedor||!o.commPct||commForObra(o)===0));
+ const huerfBlock=huerf.length?`<div class="hr"></div><div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;margin-top:8px"><div style="font-weight:700;font-size:12px;color:#9a3412;margin-bottom:6px">⚠ ${huerf.length} obra(s) finalizada(s) sin comisión asignada</div><div class="muted" style="font-size:11px;margin-bottom:6px">No tienen vendedor o productos cargados. Asignales un vendedor para que se acrediten:</div>${huerf.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid #fed7aa"><div><b>${esc(o.code)}</b> · ${esc(obraClientName(o))||'sin cliente'}<div class="muted" style="font-size:10.5px">${(o.items||[]).length?'$ '+fmt(obraTotals(o).sale):'sin productos'} · vend: ${esc(o.vendedor)||'—'}</div></div><button class="btn orange sm" onclick="asignarVend('${o.id}')">Asignar</button></div>`).join('')}</div>`:'';
+ return `<div class="section-h" style="margin-top:22px"><h2 style="font-size:17px">💰 Comisiones del equipo · obras finalizadas</h2></div>
+  <div class="card pad">
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="kpi" style="flex:1;border:none;padding:0;box-shadow:none"><div class="l">Comisiones vendedores</div><div class="v o">${fmt(totC)}</div></div><div class="kpi" style="flex:1;border:none;padding:0;box-shadow:none"><div class="l">Honorarios técnicos</div><div class="v">${fmt(totH)}</div></div></div>
+   <div class="hr"></div>
+   ${vRows.map(r=>`<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-2)"><span>$ ${esc(r.name)} <span class="muted">· vendedor ${r.comm}%</span></span><span class="mono" style="font-weight:600;color:var(--green)">${fmt(r.total)}</span></div>`).join('')}
+   ${tRows.map(r=>`<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line-2)"><span>⚒ ${esc(r.name)} <span class="muted">· técnico</span></span><span class="mono" style="font-weight:600;color:var(--green)">${fmt(r.total)}</span></div>`).join('')}
+   <div style="display:flex;justify-content:space-between;font-size:13px;padding:9px 0 2px;font-weight:700"><span>Ganancia neta de la empresa</span><span class="mono" style="color:var(--orange-d)">${fmt(net)}</span></div>
+   ${huerfBlock}
+  </div>`;
+}
+function asignarVend(oid){const o=S.obras.find(x=>x.id===oid);if(!o)return;
+ const vends=S.users.filter(u=>u.role==='vendedor');
+ const opts=vends.map(v=>`<option value="${esc(v.name)}" ${o.vendedor===v.name?'selected':''}>${esc(v.name)} · ${v.commPct||0}%</option>`).join('');
+ openModal('Asignar vendedor a '+o.code,`
+  <div class="field"><label>Vendedor</label><select class="inp" id="av_vend"><option value="">— Sin vendedor —</option>${opts}</select></div>
+  <div class="field"><label>Comisión % (opcional · usa la del perfil si lo dejás)</label><input class="inp" type="number" id="av_pct" value="${o.commPct||''}" placeholder="auto"></div>
+  <div class="muted" style="font-size:11.5px">Total de la obra: <b>${fmt(obraTotals(o).sale)}</b>${(o.items||[]).length?'':' · ⚠ esta obra no tiene productos cargados, la comisión será $0'}</div>`,
+  [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Guardar',c:'orange',f:`saveAsignVend('${oid}')`}]);
+}
+function saveAsignVend(oid){const o=S.obras.find(x=>x.id===oid);o.vendedor=document.getElementById('av_vend').value;const p=document.getElementById('av_pct').value;o.commPct=p!==''?(+p||0):vendCommPct(o.vendedor);_save();closeModal();render();toast('Vendedor asignado · comisión '+o.commPct+'%')}
+/* ============ NÓMINA / PAGOS (corte semanal lun–dom) ============ */
+function isoToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseISO(s){if(!s)return null;const p=String(s).slice(0,10).split('-');if(p.length<3)return null;const d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d.getTime())?null:d}
+function weekInfo(iso){const d=parseISO(iso)||new Date();const off=(d.getDay()+6)%7;const start=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off);const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);const key=start.getFullYear()+'-'+String(start.getMonth()+1).padStart(2,'0')+'-'+String(start.getDate()).padStart(2,'0');const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const label=start.getDate()+' '+M[start.getMonth()]+' – '+end.getDate()+' '+M[end.getMonth()]+' '+end.getFullYear();return{key,label,start,end}}
+function jsq(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+function payrollEvents(){const P=S.pagos||(S.pagos={});const out=[];(S.obras||[]).filter(o=>o.status==='done').forEach(o=>{if(!o.vendedor)return;const amt=commForObra(o);if(amt<=0)return;const key='v:'+o.id;const iso=(o.doneAt||o.fecha||isoToday()).slice(0,10);out.push({key,person:o.vendedor,role:'vendedor',amount:amt,iso,obraCode:o.code,client:obraClientName(o),paid:!!P[key],paidAt:P[key]&&P[key].paidAt})});(S.convos||[]).filter(c=>c.status==='acc').forEach(c=>{const o=(S.obras||[]).find(x=>x.id===c.obraId);if(!o||o.status!=='done')return;if(!c.tecnico||!(c.tarifa>0))return;const key='t:'+c.id;const iso=(o.doneAt||o.fecha||isoToday()).slice(0,10);out.push({key,person:c.tecnico,role:'tecnico',amount:c.tarifa,iso,obraCode:o.code,client:obraClientName(o),paid:!!P[key],paidAt:P[key]&&P[key].paidAt})});return out}
+function markPaid(k){const P=S.pagos||(S.pagos={});P[k]={paidAt:isoToday(),by:S.session.name};_save();render();toast('Pago confirmado')}
+function markUnpaid(k){const P=S.pagos||(S.pagos={});delete P[k];_save();render();toast('Pago revertido')}
+function payWeekPerson(wk,person){const P=S.pagos||(S.pagos={});let n=0;payrollEvents().forEach(e=>{if(!e.paid&&e.person===person&&weekInfo(e.iso).key===wk){P[e.key]={paidAt:isoToday(),by:S.session.name};n++}});_save();render();toast(n+' pago(s) a '+person)}
+function viewNomina(){
+ if(role()!=='admin')return '<div class="muted" style="font-size:13px">Solo la Dirección puede ver la nómina.</div>';
+ const evs=payrollEvents();const weeks={};
+ evs.forEach(e=>{const w=weekInfo(e.iso);if(!weeks[w.key])weeks[w.key]={info:w,evs:[]};weeks[w.key].evs.push(e)});
+ const wkeys=Object.keys(weeks).sort().reverse();
+ let totPend=0;evs.forEach(e=>{if(!e.paid)totPend+=e.amount});
+ let html=`<div class="section-h"><h2>🧾 Nómina · pagos semanales</h2></div>
+  <div class="card pad" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="l" style="font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Pendiente de pago total</div><div class="v o" style="font-size:26px;font-weight:800;color:var(--orange-d)">${fmt(totPend)}</div></div><div class="muted" style="font-size:11.5px;text-align:right">Corte semanal<br>lunes a domingo</div></div></div>`;
+ if(!wkeys.length)return html+`<div class="card pad"><div class="muted" style="font-size:12.5px">Todavía no hay trabajos finalizados para liquidar. Cuando marcás una obra como <b>finalizada</b>, la comisión del vendedor y el honorario del técnico aparecen acá para pagar.</div></div>`;
+ wkeys.forEach(wk=>{const W=weeks[wk];const byp={};W.evs.forEach(e=>{if(!byp[e.person])byp[e.person]={role:e.role,evs:[]};byp[e.person].evs.push(e)});
+  let wkPend=0,wkPaid=0;W.evs.forEach(e=>{e.paid?wkPaid+=e.amount:wkPend+=e.amount});
+  html+=`<div class="card pad" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:14px">Semana ${W.info.label}</b><div style="font-size:11.5px"><span class="muted">Pendiente</span> <b style="color:var(--orange-d)">${fmt(wkPend)}</b> · <span class="muted">Pagado</span> <b style="color:var(--green)">${fmt(wkPaid)}</b></div></div>`;
+  Object.keys(byp).forEach(person=>{const grp=byp[person];let pPend=0;grp.evs.forEach(e=>{if(!e.paid)pPend+=e.amount});const icon=grp.role==='vendedor'?'$':'⚒';
+   html+=`<div style="border:1px solid var(--line-2);border-radius:10px;padding:9px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-weight:700;font-size:13px">${icon} ${esc(person)} <span class="muted" style="font-weight:400">· ${grp.role}</span></span>${pPend>0?`<button class="btn orange sm" style="padding:3px 10px" onclick="payWeekPerson('${wk}','${jsq(person)}')">Pagar semana · ${fmt(pPend)}</button>`:`<span style="font-size:11px;color:var(--green);font-weight:700">✓ todo pagado</span>`}</div>`;
+   grp.evs.forEach(e=>{html+=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-top:1px solid var(--line-2)"><span>${esc(e.client||'—')} <span class="muted">· ${esc(e.obraCode)}</span></span><span style="display:flex;align-items:center;gap:8px"><span class="mono" style="font-weight:600">${fmt(e.amount)}</span>${e.paid?`<button class="btn ghost sm" style="padding:2px 9px" onclick="markUnpaid('${e.key}')">✓ pagado</button>`:`<button class="btn orange sm" style="padding:2px 9px" onclick="markPaid('${e.key}')">Pagar</button>`}</span></div>`});
+   html+=`</div>`});
+  html+=`</div>`});
+ return html;
+}
+function saldoBox(title,e,sub,note){const pend=(e.pending!=null?e.pending:e.total)||0;const paid=e.paid||0;return `<div class="section-h" style="margin-top:22px"><h2 style="font-size:17px">💰 ${title}</h2></div>
+ <div class="card pad">
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <div class="kpi" style="flex:1;border:none;padding:0;box-shadow:none"><div class="l">Pendiente de cobro</div><div class="v o" style="color:var(--orange-d)">${fmt(pend)}</div></div>
+   <div class="kpi" style="flex:1;border:none;padding:0;box-shadow:none"><div class="l">Ya cobrado</div><div class="v" style="color:var(--green)">${fmt(paid)}</div></div>
+  </div>
+  ${e.items.length?`<div class="hr"></div>${e.items.map(it=>`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line-2)"><span>${esc(it.client||'—')} <span class="muted">· ${it.code}</span></span><span style="display:flex;align-items:center;gap:8px"><span class="mono" style="font-weight:600">${fmt(it.amount)}</span>${it.paid?'<span style="font-size:10px;color:#166534;font-weight:700;background:#dcfce7;padding:2px 7px;border-radius:20px">✓ pagado</span>':'<span style="font-size:10px;color:#9a3412;font-weight:700;background:#ffedd5;padding:2px 7px;border-radius:20px">⏳ pendiente</span>'}</span></div>`).join('')}`:`<div class="muted" style="font-size:12.5px;margin-top:8px">Todavía no tenés ${sub} en obras finalizadas.</div>`}
+  ${note?`<div class="muted" style="font-size:11px;margin-top:8px">${note}</div>`:''}</div>`;
+}
+function viewObras(){
+ let obras=S.obras;
+ if(role()==='tecnico') obras=obras.filter(o=>!o.tecnico||o.tecnico===S.session.name||o.tecnico===S.session.code||true); // demo: técnico ve todas
+ obras=[...obras].reverse();
+ const title=role()==='tecnico'?'Mis obras':'Obras';
+ return `<div class="section-h"><h2>${title}</h2>${role()!=='tecnico'?'<button class="btn orange sm" onclick="newObra()">+ Nueva</button>':''}</div>
+  ${obras.length?`<div class="grid">${obras.map(obraCard).join('')}</div>`:emptyBox('▦','No hay obras todavía')}`;
+}
+function obraCard(o){const t=obraTotals(o);const st=STATUS[o.status];const done=o.etapas.filter(e=>e.done).length;
+ return `<div class="card" style="padding:14px" onclick="openObra('${o.id}')">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+     <div><div class="nm" style="font-weight:600">${esc(obraClientName(o))||'Sin cliente'}</div>
+       <div class="muted" style="font-size:11.5px">${esc(o.dir)||'—'}</div></div>
+     <span class="st ${st.cl}"><span class="dot"></span>${st.n}</span>
+   </div>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap">
+     <span class="code">${o.code}</span>
+     ${o.fecha?`<span class="pill">🗓 ${o.fecha.slice(8,10)}/${o.fecha.slice(5,7)} ${o.hora||''}</span>`:''}
+     <span class="pill">📷 ${o.fotos.length}</span>
+     <span class="pill">✓ ${done}/${o.etapas.length}</span>
+     ${role()!=='tecnico'?`<span class="pill cat" style="margin-left:auto">${fmtCur(t.sale,o.cur||'ARS',S.fx.rate)}</span>`:''}
+   </div>
+ </div>`;
+}
+function newObra(){const o=mkObra('','');openModal('Nueva obra',obraForm(o,true),[{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Crear obra',c:'orange',f:`saveNewObra('${o.id}')`}]);_tmpObra=o}
+let _tmpObra=null;
+function obraForm(o,isNew){const vends=S.users.filter(u=>u.role==='vendedor'),tecs=S.users.filter(u=>u.role==='tecnico');
+ return `<div class="field"><label>Cliente (ficha)</label><select class="inp" id="o_client" onchange="obraClientPick()"><option value="">— Sin ficha / texto libre —</option>${S.clients.map(c=>`<option value="${c.id}" ${o.clientId===c.id?'selected':''}>${esc(c.nombre)} (${c.code})</option>`).join('')}</select></div>
+ <div class="field"><label>Cliente (texto, si no tiene ficha)</label><input class="inp" id="o_cli" value="${esc(o.cliente)}" placeholder="Nombre / empresa"></div>
+ <div class="field"><label>Dirección de la obra</label><input class="inp" id="o_dir" value="${esc(o.dir)}" placeholder="Calle, número, localidad"></div>
+ <div class="two">
+   <div class="field"><label>Fecha programada</label><input class="inp" type="date" id="o_fecha" value="${o.fecha||''}"></div>
+   <div class="field"><label>Hora</label><input class="inp" type="time" id="o_hora" value="${o.hora||''}"></div>
+ </div>
+ <div class="two">
+   <div class="field"><label>Vendedor</label><select class="inp" id="o_vend"><option value="">—</option>${vends.map(v=>`<option ${o.vendedor===v.name?'selected':''}>${v.name}</option>`).join('')}</select></div>
+   <div class="field"><label>Técnico</label><select class="inp" id="o_tec"><option value="">—</option>${tecs.map(t=>`<option ${o.tecnico===t.name?'selected':''}>${t.name}</option>`).join('')}</select></div>
+ </div>
+ <div class="two">
+   <div class="field"><label>Moneda</label><select class="inp" id="o_cur"><option value="ARS" ${(o.cur||'ARS')==='ARS'?'selected':''}>Pesos (ARS)</option><option value="USD" ${o.cur==='USD'?'selected':''}>Dólares (USD)</option></select></div>
+   ${role()==='admin'?`<div class="field"><label>Comisión vendedor (%)</label><input class="inp" type="number" id="o_comm" value="${o.commPct||0}" min="0" max="20"></div>`:`<div class="field"><label>Comisión</label><input class="inp" value="La define la Dirección" disabled style="color:var(--grey)"></div>`}
+ </div>`;
+}
+function vendCommPct(name){const u=S.users.find(x=>x.name===name&&x.role==='vendedor');return u?(u.commPct||0):0}
+function obraClientPick(){const id=document.getElementById('o_client').value;if(!id)return;const c=clientById(id);if(!document.getElementById('o_dir').value)document.getElementById('o_dir').value=c.dir||''}
+function saveNewObra(id){const o=_tmpObra;o.clientId=document.getElementById('o_client').value||null;o.cliente=document.getElementById('o_cli').value.trim();o.dir=document.getElementById('o_dir').value.trim();o.fecha=document.getElementById('o_fecha').value;o.hora=document.getElementById('o_hora').value;o.vendedor=document.getElementById('o_vend').value;if(role()==='vendedor'&&!o.vendedor)o.vendedor=S.session.name;o.tecnico=document.getElementById('o_tec').value;o.cur=document.getElementById('o_cur').value;o.commPct=(role()==='admin'&&document.getElementById('o_comm'))?(+document.getElementById('o_comm').value||0):vendCommPct(o.vendedor);S.obras.push(o);_save();closeModal();render();toast('Obra creada')}
+
+function openObra(id){const o=S.obras.find(x=>x.id===id);if(!o)return;_lastObraId=id;
+ const admin=role()!=='tecnico';const t=obraTotals(o);
+ const statusBtns=Object.keys(STATUS).map(k=>`<button class="st ${STATUS[k].cl}" style="border:2px solid ${o.status===k?'var(--navy)':'transparent'};cursor:pointer" onclick="setObraStatus('${id}','${k}')"><span class="dot"></span>${STATUS[k].n}</button>`).join('');
+ const etapas=o.etapas.map((e,i)=>`<label style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13.5px"><input type="checkbox" ${e.done?'checked':''} onchange="toggleEtapa('${id}',${i})" style="width:18px;height:18px;accent-color:var(--green)"> ${e.done?`<s class="muted">${e.name}</s>`:e.name}</label>`).join('');
+ const fotos=o.fotos.length?`<div class="photo-grid">${o.fotos.map((f,i)=>`<div class="pcell"><img src="${f.dataURL}" onclick="viewPic('${id}',${i})"><div class="cap">${f.caption||STATUS[f.stage]?.n||''}</div>${admin?`<button class="rm" onclick="rmFoto('${id}',${i})">✕</button>`:''}</div>`).join('')}</div>`:'<div class="muted" style="font-size:12.5px">Sin fotos todavía.</div>';
+ const items=(o.items||[]).map(it=>{const p=S.products.find(x=>x.id===it.productId);return p?`<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line-2)"><span>${p.name} <span class="muted">x${it.qty}</span></span><span class="mono">${admin?fmt((p.mat+p.mo)*p.factor*it.qty):''}</span></div>`:''}).join('')||'<div class="muted" style="font-size:12.5px">Sin productos asignados.</div>';
+ const body=`
+   <div class="eyebrow">${o.code}${o.fecha?' · 🗓 '+o.fecha+' '+(o.hora||''):''}</div>
+   <h3 style="font-size:18px;margin-bottom:2px">${esc(obraClientName(o))||'Sin cliente'}</h3>
+   <div class="muted" style="font-size:12.5px;margin-bottom:14px">${esc(o.dir)||'—'} ${o.tecnico?'· Téc: '+esc(o.tecnico):''} ${o.vendedor?'· Vend: '+esc(o.vendedor):''}${o.clientId?` · <a onclick="closeModal();openClient('${o.clientId}')" style="color:var(--orange-d);cursor:pointer;font-weight:600">ver ficha</a>`:''}</div>
+
+   <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Estado de obra</label>
+   <div style="display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 16px">${statusBtns}</div>
+
+   <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Etapas de ejecución</label>
+   <div style="margin:6px 0 16px">${etapas}</div>
+
+   <div style="display:flex;justify-content:space-between;align-items:center"><label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Avance fotográfico</label>
+     <label class="btn orange sm" style="cursor:pointer">📷 Agregar foto<input type="file" accept="image/*" capture="environment" style="display:none" onchange="addFoto('${id}',this)"></label></div>
+   <div style="margin-top:10px">${fotos}</div>
+
+   <div class="hr"></div>
+   <div style="display:flex;justify-content:space-between;align-items:center"><label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Convocatoria de técnico</label>${role()!=='tecnico'?`<button class="btn orange sm" onclick="convocarTecnico('${id}')">🔔 Convocar</button>`:''}</div>
+   <div style="margin-top:8px">${convosForObra(id).length?convosForObra(id).map(c=>`<div class="prod" onclick="openConvo('${c.id}')" style="margin-bottom:8px"><div class="ph" style="font-size:15px">🔔</div><div class="info"><div class="nm">${esc(c.tecnico)}</div><div class="meta"><span class="pill">${c.fecha||'a coordinar'} ${c.hora||''}</span><span class="st ${CONVST[c.status].cl}" style="padding:3px 7px;font-size:10px"><span class="dot"></span>${CONVST[c.status].n}</span></div></div><div class="price"><div class="v">${fmt(c.tarifa)}</div></div></div>`).join(''):'<div class="muted" style="font-size:12.5px">Sin convocatorias.</div>'}</div>
+
+   <div class="hr"></div>
+   <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Productos de la obra</label>
+   <div style="margin-top:6px">${items}</div>
+   ${admin?`<div class="kpi" style="margin-top:12px"><div class="l">Total cliente · Ganancia${o.commPct?' · Comisión '+o.commPct+'%':''}</div><div class="v o">${fmtCur(t.sale,o.cur||'ARS',S.fx.rate)} <span style="font-size:13px;color:var(--green)">· +${fmt(t.ganancia)}</span>${o.commPct?`<span style="font-size:12px;color:var(--grey)"> · com. ${fmt(commForObra(o))}</span>`:''}</div></div>`:''}
+   ${(o.status==='done'&&role()!=='tecnico')?`<div class="hr"></div><button class="btn orange full" onclick="enviarActa('${id}')">✉️ Enviar acta de conformidad al cliente</button>`:''}
+ `;
+ const foot = admin ? [{t:'Editar',c:'ghost',f:`editObra('${id}')`},{t:'Cerrar',c:'orange',f:'closeModal();render()'}] : [{t:'Cerrar',c:'orange',f:'closeModal();render()'}];
+ openModal('Obra',body,foot);
+}
+function setObraStatus(id,k){const o=S.obras.find(x=>x.id===id);o.status=k;if(k==='done'&&!o.doneAt)o.doneAt=isoToday();_save();openObra(id)}
+async function enviarActa(oid){const o=S.obras.find(x=>x.id===oid);if(!o.clientId){alert('Vinculá una ficha de cliente a la obra (Editar) para enviar el acta.');return}const c=clientById(o.clientId);if(!c.email){alert('La ficha del cliente no tiene email. Editá la ficha y agregalo.');return}
+ const t=obraTotals(o);const detalle=(o.items||[]).map(it=>{const p=S.products.find(x=>x.id===it.productId);return p?`${p.name} x${it.qty}`:''}).filter(Boolean).join(', ')||'trabajo ejecutado';
+ const map={obra:o.code,cliente:c.nombre,dir:o.dir||c.dir||'—',fecha:today(),tecnico:o.tecnico||'—',total:fmtCur(t.sale,o.cur||'ARS',S.fx.rate),detalle};
+ const acta=fillTpl((S.tpls&&S.tpls.conformidad?S.tpls.conformidad.texto:''),map);const asunto='Acta de conformidad · '+o.code;
+ let enviado=false;
+ if(EMAIL_ON && window.emailjs){
+   try{ await emailjs.send(EMAIL_CFG.serviceId,EMAIL_CFG.templateId,{to_email:c.email,subject:'SPS BA · '+asunto,message:acta,from_name:EMAIL_CFG.from_name,reply_to:EMAIL_CFG.reply_to}); enviado=true; }
+   catch(err){ console.error('EmailJS acta',err); }
+ }
+ if(!enviado) window.open(mailtoLink(c.email,asunto,acta),'_blank');
+ c.actividades=c.actividades||[];c.actividades.push({id:uid(),tipo:'email',autor:S.session.name,rol:role(),code:S.session.code,ts:Date.now(),to:c.email,asunto,cuerpo:acta,replies:[],adjuntos:[],enviado});
+ _save();closeModal();render();toast(enviado?'✓ Acta enviada a '+c.email:'Acta registrada (vía app de correo)');
+}
+function toggleEtapa(id,i){const o=S.obras.find(x=>x.id===id);o.etapas[i].done=!o.etapas[i].done;_save()}
+function addFoto(id,inp){if(!inp.files[0])return;const o=S.obras.find(x=>x.id===id);readPhoto(inp.files[0],d=>{
+ const cap=prompt('Descripción de la foto (opcional):','')||'';o.fotos.push({dataURL:d,stage:o.status,caption:cap,ts:Date.now()});_save();openObra(id)})}
+function rmFoto(id,i){if(!confirm('¿Eliminar foto?'))return;const o=S.obras.find(x=>x.id===id);o.fotos.splice(i,1);_save();openObra(id)}
+function viewPic(id,i){const f=S.obras.find(x=>x.id===id).fotos[i];openModal(f.caption||'Foto',`<img src="${f.dataURL}" style="width:100%;border-radius:12px"><div class="muted" style="font-size:12px;margin-top:8px">${STATUS[f.stage]?.n||''} · ${new Date(f.ts).toLocaleString('es-AR')}</div>`,[{t:'Cerrar',c:'ghost',f:`openObra('${id}')`}])}
+function editObra(id){const o=S.obras.find(x=>x.id===id);_tmpObra=o;openModal('Editar obra',obraForm(o,false),[{t:'Eliminar obra',c:'danger',f:`delObra('${id}')`},{t:'Guardar',c:'orange',f:`updObra('${id}')`}])}
+function updObra(id){const o=S.obras.find(x=>x.id===id);o.clientId=document.getElementById('o_client').value||null;o.cliente=document.getElementById('o_cli').value.trim();o.dir=document.getElementById('o_dir').value.trim();o.fecha=document.getElementById('o_fecha').value;o.hora=document.getElementById('o_hora').value;o.vendedor=document.getElementById('o_vend').value;o.tecnico=document.getElementById('o_tec').value;o.cur=document.getElementById('o_cur').value;o.commPct=(role()==='admin'&&document.getElementById('o_comm'))?(+document.getElementById('o_comm').value||0):vendCommPct(o.vendedor);_save();closeModal();render();toast('Guardado')}
+function delObra(id){if(!confirm('¿Eliminar la obra?'))return;S.obras=S.obras.filter(x=>x.id!==id);_save();closeModal();render()}
+
+/* ============ PROVEEDORES ============ */
+function viewProv(){
+ const rubros=[...new Set(S.suppliers.map(s=>s.rub))];
+ let html=`<div class="section-h"><h2>Proveedores</h2>${role()==='admin'?'<button class="btn ghost sm" onclick="newSupplier()">+ Agregar</button>':''}</div>`;
+ rubros.forEach(r=>{html+=`<div class="eyebrow" style="margin-top:14px">${r}</div><div class="grid">${S.suppliers.filter(s=>s.rub===r).map(s=>`
+   <div class="sup"><div class="rb">${s.ic}</div><div style="flex:1"><div class="nm">${esc(s.nm)}</div><div class="ct">${esc(s.ct)}</div></div></div>`).join('')}</div>`;});
+ return html;
+}
+function newSupplier(){openModal('Nuevo proveedor',`
+ <div class="field"><label>Rubro</label><input class="inp" id="s_rub" placeholder="Puntos de carga EV"></div>
+ <div class="field"><label>Nombre</label><input class="inp" id="s_nm" placeholder="Empresa"></div>
+ <div class="field"><label>Contacto (web · dirección · teléfono)</label><textarea class="inp" id="s_ct"></textarea></div>`,
+ [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Guardar',c:'orange',f:'saveSupplier()'}])}
+function saveSupplier(){S.suppliers.push({rub:document.getElementById('s_rub').value.trim()||'Otros',nm:document.getElementById('s_nm').value.trim(),ct:document.getElementById('s_ct').value.trim(),ic:'◍'});_save();closeModal();render()}
+
+/* ============ CONTRATOS (BIBLIOTECA) ============ */
+function viewContratos(){
+ const isAdmin=role()==='admin';const keys=Object.keys(S.tpls);
+ let html=`<div class="section-h"><h2>Contratos</h2></div>
+   <div class="muted" style="font-size:12.5px;margin-bottom:12px">Modelos para cada escenario, por cliente y por prestador. ${isAdmin?'La Dirección puede editarlos; el vendedor los consulta y copia.':'Tocá un modelo para verlo y copiarlo.'}</div>`;
+ [['Cliente','Para clientes'],['Prestador','Para prestadores / técnicos']].forEach(([grp,lbl])=>{
+   const ks=keys.filter(k=>S.tpls[k].escenario===grp);if(!ks.length)return;
+   html+=`<div class="eyebrow" style="margin-top:8px">${lbl}</div><div class="grid">${ks.map(k=>`<div class="prod" onclick="openTpl('${k}')"><div class="ph" style="font-size:15px">📄</div><div class="info"><div class="nm">${esc(S.tpls[k].nombre)}</div><div class="meta"><span class="pill">${S.tpls[k].escenario}</span></div></div><div class="price"><div class="btn ghost sm">Ver</div></div></div>`).join('')}</div>`;
+ });
+ return html;
+}
+function openTpl(k){const t=S.tpls[k];const isAdmin=role()==='admin';
+ const body=`<div class="eyebrow">${t.escenario}</div><h3 style="font-size:17px;margin-bottom:8px">${esc(t.nombre)}</h3>
+   <p class="muted" style="font-size:11px">Variables: <span class="mono" style="font-size:10.5px">{cliente} {tecnico} {obra} {dir} {fecha} {total} {detalle} {tarifa}</span></p>
+   ${isAdmin?`<textarea class="inp mono" id="tpl_txt" style="min-height:240px;font-size:11px;line-height:1.55">${esc(t.texto)}</textarea>`:`<pre style="font-family:'IBM Plex Mono';font-size:11px;white-space:pre-wrap;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px">${esc(t.texto)}</pre>`}`;
+ const foot=isAdmin?[{t:'Copiar',c:'ghost',f:`copyTpl('${k}')`},{t:'Guardar',c:'orange',f:`saveTpl('${k}')`}]:[{t:'Cerrar',c:'ghost',f:'closeModal()'},{t:'Copiar',c:'orange',f:`copyTpl('${k}')`}];
+ openModal('Contrato',body,foot);
+}
+function saveTpl(k){S.tpls[k].texto=document.getElementById('tpl_txt').value;_save();toast('Contrato guardado');closeModal();render()}
+function copyTpl(k){const t=S.tpls[k].texto;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Copiado')).catch(()=>{})}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copiado')}catch(e){}ta.remove()}}
+function savePricing(){S.pricing.fletePct=+document.getElementById('pr_flete').value||0;S.pricing.imprevistosPct=+document.getElementById('pr_imprev').value||0;_save();toast('Parámetros guardados')}
+
+/* ============ AJUSTES ============ */
+function viewSet(){
+ const users=S.users;
+ return `<div class="section-h"><h2>Ajustes</h2></div>
+ <div class="card pad"><div class="eyebrow">Accesos por código</div>
+   <p class="muted" style="font-size:12.5px;margin-top:0">Cada persona ingresa con su código desde su celular. La Dirección ve todo; el vendedor arma presupuestos; el técnico carga fotos y estados.</p>
+   <div class="grid" style="margin-top:10px">${users.map(u=>`<div class="prod"><div class="ph" style="font-size:15px">${u.role==='admin'?'★':u.role==='vendedor'?'$':'⚒'}</div><div class="info" onclick="editUser('${u.code}')"><div class="nm">${esc(u.name)}</div><div class="meta"><span class="code">${esc(u.code)}</span><span class="pill">${u.role}</span><span class="muted" style="font-size:11px">${u.phone?'📱 '+esc(u.phone):'sin teléfono'}</span>${u.role==='vendedor'?`<span class="pill cat">Com. ${u.commPct||0}%</span>`:''}</div></div><div style="display:flex;gap:6px"><button class="btn ghost sm" onclick="editUser('${u.code}')">✎</button>${u.role!=='admin'?`<button class="btn ghost sm" onclick="delUser('${u.code}')">✕</button>`:''}</div></div>`).join('')}</div>
+   <button class="btn ghost full" style="margin-top:11px" onclick="newUser()">+ Agregar vendedor / técnico</button>
+ </div>
+ <div class="card pad" style="margin-top:12px"><div class="eyebrow">Datos & respaldo</div>
+   <p class="muted" style="font-size:12.5px;margin-top:0">Pasá los datos entre dispositivos exportando e importando el archivo de respaldo.</p>
+   <div class="two" style="margin-top:8px"><button class="btn ghost" onclick="exportData()">⬇ Exportar</button><label class="btn ghost" style="cursor:pointer">⬆ Importar<input type="file" accept="application/json" style="display:none" onchange="importData(this)"></label></div>
+   <button class="btn danger full" style="margin-top:10px" onclick="resetAll()">Reiniciar todo (borra datos)</button>
+ </div>
+ <div class="card pad" style="margin-top:12px"><div class="eyebrow">Contratos y modelos</div>
+   <p class="muted" style="font-size:12px;margin:0 0 8px">Editá los modelos (cliente, prestador, cumplimiento y acta de conformidad) en la sección Contratos.</p>
+   <button class="btn ghost full" onclick="go('contr')">📄 Abrir Contratos</button>
+ </div>
+ <div class="card pad" style="margin-top:12px"><div class="eyebrow">Parámetros de costo (interno · solo Dirección)</div>
+   <p class="muted" style="font-size:12px;margin:0 0 8px">Se aplican al detalle interno del presupuesto para calcular tu ganancia. El cliente nunca los ve.</p>
+   <div class="two"><div class="field"><label>Flete (% s/materiales)</label><input class="inp" type="number" id="pr_flete" value="${(S.pricing||PRICING_DEFAULT).fletePct}"></div>
+   <div class="field"><label>Imprevistos materiales (%)</label><input class="inp" type="number" id="pr_imprev" value="${(S.pricing||PRICING_DEFAULT).imprevistosPct}"></div></div>
+   <button class="btn orange full" onclick="savePricing()">Guardar parámetros</button>
+ </div>
+ <div class="card pad" style="margin-top:12px"><div class="eyebrow">🔌 Integraciones · WhatsApp Business + Sitio web</div>
+   <p class="muted" style="font-size:12px;margin:0 0 10px">Dejá cargadas las credenciales y endpoints. Cuando contrates WhatsApp Business API (Meta Cloud API) y montes el formulario web, todo el sistema se conecta solo desde acá.</p>
+   <div class="eyebrow" style="margin-top:6px">WhatsApp Business API (Meta Cloud)</div>
+   <div class="two"><div class="field"><label>Phone Number ID</label><input class="inp" id="ig_wa_phid" value="${esc((S.integ&&S.integ.waPhoneId)||'')}" placeholder="123456789012345"></div>
+   <div class="field"><label>WABA ID</label><input class="inp" id="ig_wa_waba" value="${esc((S.integ&&S.integ.waWaba)||'')}" placeholder="987654321098765"></div></div>
+   <div class="field"><label>Access Token (permanente)</label><input class="inp mono" id="ig_wa_tok" type="password" value="${esc((S.integ&&S.integ.waToken)||'')}" placeholder="EAA..."></div>
+   <div class="two"><div class="field"><label>Webhook URL (entrada)</label><input class="inp" id="ig_wa_hook" value="${esc((S.integ&&S.integ.waWebhook)||'')}" placeholder="https://tu-backend.com/wa/in"></div>
+   <div class="field"><label>Verify Token</label><input class="inp" id="ig_wa_verify" value="${esc((S.integ&&S.integ.waVerify)||'')}" placeholder="spsba_verify_2026"></div></div>
+   <div class="eyebrow" style="margin-top:14px">Sitio web · captura de leads</div>
+   <div class="two"><div class="field"><label>Endpoint /lead (POST)</label><input class="inp" id="ig_web_url" value="${esc((S.integ&&S.integ.webUrl)||'')}" placeholder="https://spsba.com.ar/api/lead"></div>
+   <div class="field"><label>API Key del sitio</label><input class="inp mono" id="ig_web_key" type="password" value="${esc((S.integ&&S.integ.webKey)||'')}" placeholder="sk_..."></div></div>
+   <div class="field"><label>Origen por defecto de los leads del sitio</label><select class="inp" id="ig_web_orig">${ORIGENES.map(o=>`<option ${((S.integ&&S.integ.webOrigen)||'Web')===o?'selected':''}>${o}</option>`).join('')}</select></div>
+   <div class="eyebrow" style="margin-top:14px">Email (envío real desde el CRM)</div>
+   <div class="two"><div class="field"><label>Proveedor</label><select class="inp" id="ig_em_prov"><option value="">— Hoy: abre tu app de correo —</option><option value="resend" ${((S.integ&&S.integ.emProv)==='resend')?'selected':''}>Resend</option><option value="sendgrid" ${((S.integ&&S.integ.emProv)==='sendgrid')?'selected':''}>SendGrid</option><option value="gmail" ${((S.integ&&S.integ.emProv)==='gmail')?'selected':''}>Gmail API</option></select></div>
+   <div class="field"><label>Remitente verificado</label><input class="inp" id="ig_em_from" value="${esc((S.integ&&S.integ.emFrom)||'')}" placeholder="contacto@spsba.com.ar"></div></div>
+   <div class="field"><label>API Key del proveedor</label><input class="inp mono" id="ig_em_key" type="password" value="${esc((S.integ&&S.integ.emKey)||'')}" placeholder="re_... / SG... / oauth"></div>
+   <div class="two" style="margin-top:8px"><button class="btn ghost" onclick="testIntegrations()">🧪 Probar integraciones</button><button class="btn orange" onclick="saveIntegrations()">Guardar integraciones</button></div>
+   <div class="muted" style="font-size:11px;margin-top:8px">📌 Hoy todas las credenciales se guardan localmente en el dispositivo. Cuando montes el backend (paso siguiente, descripto al final), apunta el "Webhook URL" y el "Endpoint /lead" a tu servidor y todo queda conectado sin tocar más esta app.</div>
+ </div>
+ <div class="card pad" style="margin-top:12px"><div class="eyebrow">Cotización del dólar (USD → ARS)</div>
+   <p class="muted" style="font-size:12px;margin:0 0 8px">Se usa para los presupuestos en dólares. Actualizala según el día.</p>
+   <div class="range-row"><input class="inp" type="number" id="fxRate" value="${S.fx.rate}" style="flex:1"><button class="btn orange" onclick="saveFx()">Guardar</button></div>
+   <div class="muted" style="font-size:11px;margin-top:6px">Referencia jun-2026: oficial ≈ $1.480 · blue ≈ $1.495.</div>
+ </div>
+ <div class="card pad" style="margin-top:12px"><div class="eyebrow">Modelo de precios</div>
+   <p class="muted" style="font-size:12.5px;margin:0">El cliente paga <b>(materiales + mano de obra) × factor</b> (x2 a x3). Internamente, la Dirección descuenta <b>flete</b>, un <b>${(S.pricing||PRICING_DEFAULT).imprevistosPct}% de imprevistos de materiales</b> y la <b>comisión del vendedor</b> (definida por vendedor) para ver la ganancia neta. El cliente sólo ve el precio final.</p>
+ </div>`;
+}
+function newUser(){openModal('Nuevo acceso',`
+ <div class="field"><label>Nombre</label><input class="inp" id="u_nm" placeholder="Juan Pérez"></div>
+ <div class="field"><label>Rol</label><select class="inp" id="u_role"><option value="vendedor">Vendedor</option><option value="tecnico">Técnico</option></select></div>
+ <div class="field"><label>Teléfono (WhatsApp, con código país)</label><input class="inp" id="u_phone" placeholder="54911..." inputmode="tel"></div>
+ <div class="field"><label>Comisión si es vendedor (%)</label><input class="inp" type="number" id="u_comm" value="6" min="0" max="20"></div>
+ <div class="field"><label>Código de acceso</label><input class="inp" id="u_code" placeholder="Ej.: VENDE-02" value="${'X'+Math.floor(1000+Math.random()*9000)}"></div>`,
+ [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Crear',c:'orange',f:'saveUser()'}])}
+function saveUser(){const code=document.getElementById('u_code').value.trim();if(!code||S.users.find(u=>u.code===code)){alert('Código vacío o repetido');return}const rol=document.getElementById('u_role').value;S.users.push({code,role:rol,name:document.getElementById('u_nm').value.trim()||'Sin nombre',phone:document.getElementById('u_phone').value.trim(),commPct:rol==='vendedor'?(+document.getElementById('u_comm').value||0):0});_save();closeModal();render()}
+function editUser(code){const u=S.users.find(x=>x.code===code);openModal('Editar acceso',`
+ <div class="field"><label>Nombre</label><input class="inp" id="eu_nm" value="${esc(u.name)}"></div>
+ <div class="field"><label>Teléfono (WhatsApp, con código país)</label><input class="inp" id="eu_phone" value="${esc(u.phone||'')}" placeholder="54911..." inputmode="tel"></div>
+ ${u.role==='vendedor'?`<div class="field"><label>Comisión del vendedor (%) · solo Dirección</label><input class="inp" type="number" id="eu_comm" value="${u.commPct||0}" min="0" max="20"></div>`:''}
+ <div class="muted" style="font-size:12px">Código: <span class="code">${esc(u.code)}</span> · Rol: ${u.role}</div>`,
+ [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Guardar',c:'orange',f:`updUser2('${code}')`}])}
+function updUser2(code){const u=S.users.find(x=>x.code===code);u.name=document.getElementById('eu_nm').value.trim()||u.name;u.phone=document.getElementById('eu_phone').value.trim();const cm=document.getElementById('eu_comm');if(cm)u.commPct=+cm.value||0;_save();closeModal();render();toast('Guardado')}
+function saveContrato(){S.contratoTpl=document.getElementById('contratoTpl').value;_save();toast('Contrato guardado')}
+function resetContrato(){if(!confirm('¿Restaurar el contrato original?'))return;S.contratoTpl=CONTRATO_DEFAULT;_save();render();toast('Restaurado')}
+function delUser(code){if(!confirm('¿Quitar acceso?'))return;S.users=S.users.filter(u=>u.code!==code);_save();render()}
+function exportData(){const blob=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='spsba-respaldo.json';a.click()}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);_save();toast('Importado');showApp()}catch(e){alert('Archivo inválido')}};r.readAsText(f)}
+function resetAll(){if(!confirm('Esto borra productos, obras y fotos. ¿Seguro?'))return;localStorage.removeItem(KEY);seed();S.session=null;_save();logout()}
+
+/* ============ CLIENTES (FICHA + BITÁCORA) ============ */
+function clientById(id){return S.clients.find(c=>c.id===id)}
+function clientName(id){const c=clientById(id);return c?c.nombre:''}
+function obrasForClient(id){return S.obras.filter(o=>o.clientId===id)}
+function filterClients(q){q=q.toLowerCase();document.querySelectorAll('#cliList .ccard').forEach(el=>{el.style.display=el.dataset.s.includes(q)?'':'none'})}
+function viewCli(){
+ let html=`<div class="section-h"><h2>Clientes</h2><button class="btn orange sm" onclick="newClient()">+ Nuevo</button></div>
+  <input class="inp" placeholder="🔍 Buscar cliente, tipo, origen..." oninput="filterClients(this.value)" style="margin-bottom:12px">`;
+ if(!S.clients.length)return html+emptyBox('◔','No hay clientes todavía. Cargá uno cuando pidan cotización por redes o web.');
+ html+=`<div class="grid" id="cliList">${[...S.clients].reverse().map(clientCard).join('')}</div>`;
+ return html;
+}
+function clientCard(c){const obras=obrasForClient(c.id);const s=(c.nombre+' '+c.tipo+' '+c.origen+' '+(c.dir||'')+' '+(c.email||'')+' '+c.code).toLowerCase();
+ return `<div class="card ccard" data-s="${esc(s)}" style="padding:14px" onclick="openClient('${c.id}')">
+   <div style="display:flex;justify-content:space-between;gap:10px"><div><div class="nm" style="font-weight:600">${esc(c.nombre)}</div><div class="muted" style="font-size:11.5px">${esc(c.tipo)} · ${esc(c.dir)||'—'}</div></div>
+     <span class="pill cat">${esc(c.origen)}</span></div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><span class="code">${c.code}</span>${c.idioma?`<span class="pill">${esc(c.idioma)}</span>`:''}<span class="pill">▦ ${obras.length}</span><span class="pill">📝 ${(c.bitacora||[]).length}</span></div>
+ </div>`;
+}
+function clientForm(c){const e=c||{nombre:'',tipo:CLIENT_TIPOS[0],tel:'',email:'',dir:'',origen:'Web',idioma:'Español',notas:''};
+ return `
+ <div class="field"><label>Nombre / Razón social</label><input class="inp" id="c_nm" value="${esc(e.nombre)}"></div>
+ <div class="two"><div class="field"><label>Tipo de cliente</label><select class="inp" id="c_tipo">${CLIENT_TIPOS.map(t=>`<option ${e.tipo===t?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="field"><label>Origen</label><select class="inp" id="c_origen">${ORIGENES.map(t=>`<option ${e.origen===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <div class="two"><div class="field"><label>Teléfono / WhatsApp</label><input class="inp" id="c_tel" value="${esc(e.tel)}" inputmode="tel" placeholder="54911..."></div>
+ <div class="field"><label>Email</label><input class="inp" id="c_email" value="${esc(e.email)}" inputmode="email"></div></div>
+ <div class="field"><label>Dirección / Propiedad</label><input class="inp" id="c_dir" value="${esc(e.dir)}"></div>
+ <div class="field"><label>Idioma</label><select class="inp" id="c_idioma">${IDIOMAS.map(t=>`<option ${e.idioma===t?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="field"><label>Notas / pedido inicial</label><textarea class="inp" id="c_notas">${esc(e.notas)}</textarea></div>`;
+}
+let _editClient=null,_clientCb=null;
+function newClient(cb){_editClient=null;_clientCb=(typeof cb==='function')?cb:null;openModal('Nuevo cliente',clientForm(null),[{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Guardar cliente',c:'orange',f:'saveClient()'}])}
+function saveClient(){const g=id=>document.getElementById(id).value.trim();const nm=g('c_nm');if(!nm){alert('Poné el nombre');return}
+ if(_editClient){Object.assign(clientById(_editClient),{nombre:nm,tipo:g('c_tipo'),origen:g('c_origen'),tel:g('c_tel'),email:g('c_email'),dir:g('c_dir'),idioma:g('c_idioma'),notas:g('c_notas')});_save();closeModal();render();toast('Guardado');return}
+ const c={id:uid(),code:genClient(),nombre:nm,tipo:g('c_tipo'),origen:g('c_origen'),tel:g('c_tel'),email:g('c_email'),dir:g('c_dir'),idioma:g('c_idioma'),notas:g('c_notas'),bitacora:[],actividades:[],createdAt:Date.now()};
+ S.clients.push(c);_save();closeModal();
+ if(_clientCb){const cb=_clientCb;_clientCb=null;cb(c.id)}else{render();toast('Cliente creado')}
+}
+function editClient(id){_editClient=id;openModal('Editar cliente',clientForm(clientById(id)),[{t:'Eliminar',c:'danger',f:`delClient('${id}')`},{t:'Guardar',c:'orange',f:'saveClient()'}])}
+function delClient(id){if(!confirm('¿Eliminar cliente? Las obras quedan sin ficha.'))return;S.clients=S.clients.filter(c=>c.id!==id);S.obras.forEach(o=>{if(o.clientId===id)o.clientId=null});_save();closeModal();render()}
+function openClient(id){const c=clientById(id);const obras=obrasForClient(id);
+ const inv={};
+ obras.forEach(o=>{if(o.vendedor)inv[o.vendedor]={name:o.vendedor,rol:'vendedor'};if(o.tecnico)inv[o.tecnico]={name:o.tecnico,rol:'tecnico'}});
+ (c.actividades||[]).forEach(b=>{if(b.autor&&!inv[b.autor])inv[b.autor]={name:b.autor,rol:b.rol}});
+ const invList=Object.values(inv);
+ const obrasH=obras.length?obras.map(o=>`<div class="prod" onclick="closeModal();openObra('${o.id}')" style="margin-bottom:8px"><div class="ph" style="font-size:15px">▦</div><div class="info"><div class="nm">${o.code}</div><div class="meta"><span class="st ${STATUS[o.status].cl}" style="padding:3px 7px;font-size:10px"><span class="dot"></span>${STATUS[o.status].n}</span></div></div></div>`).join(''):'<div class="muted" style="font-size:12.5px">Sin obras vinculadas.</div>';
+ const feed=actividadesHTML(c);
+ const body=`
+   <div class="eyebrow">${c.code} · ${esc(c.origen)}</div>
+   <h3 style="font-size:19px">${esc(c.nombre)}</h3>
+   <div class="muted" style="font-size:12.5px;margin-bottom:12px">${esc(c.tipo)}${c.idioma?' · '+esc(c.idioma):''}</div>
+   <div class="grid g2" style="gap:8px">
+     ${c.tel?`<a class="card pad" href="${waLink(c.tel,'Hola '+c.nombre+', te escribo de SPS BA.')}" target="_blank" style="text-decoration:none;color:inherit"><div class="muted" style="font-size:10px">WhatsApp</div><div style="font-weight:600">📱 ${esc(c.tel)}</div></a>`:''}
+     ${c.email?`<div class="card pad"><div class="muted" style="font-size:10px">Email</div><div style="font-weight:600;font-size:13px;word-break:break-all">✉ ${esc(c.email)}</div></div>`:''}
+   </div>
+   ${c.dir?`<div class="card pad" style="margin-top:8px"><div class="muted" style="font-size:10px">Propiedad</div><div style="font-weight:600">📍 ${esc(c.dir)}</div></div>`:''}
+   ${c.notas?`<div class="card pad" style="margin-top:8px"><div class="muted" style="font-size:10px">Notas</div><div style="font-size:13px">${esc(c.notas)}</div></div>`:''}
+   <div class="hr"></div>
+   <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Obras vinculadas</label>
+   <div style="margin-top:8px">${obrasH}</div>
+   <div class="hr"></div>
+   <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Equipo involucrado</label>
+   <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px">${invList.length?invList.map(p=>`<span class="pill">${p.rol==='vendedor'?'$':p.rol==='tecnico'?'⚒':p.rol==='admin'?'★':'•'} ${esc(p.name)} · ${p.rol}</span>`).join(''):'<span class="muted" style="font-size:12.5px">Nadie interactuó todavía.</span>'}</div>
+   <div class="hr"></div>
+   <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)">Gestión del cliente</label>
+   <div style="margin-top:10px">${composerHTML(id)}</div>
+   <div style="margin-top:14px">${feed}</div>`;
+ openModal('Ficha de cliente',body,[{t:'Editar datos',c:'ghost',f:`editClient('${id}')`},{t:'Cerrar',c:'orange',f:'closeModal();render()'}]);
+}
+function composerHTML(id){const c=clientById(id);const to=c&&c.email?esc(c.email):'';
+ const tabs=[['post','Publicar','📝'],['email','Correo','✉️'],['tarea','Tarea','✅'],['evento','Evento','📅']];
+ return `<div class="composer">
+   <div class="comp-tabs">${tabs.map((t,i)=>`<button class="comp-tab${i===0?' on':''}" onclick="actSwitch('${t[0]}',this)">${t[2]} ${t[1]}</button>`).join('')}</div>
+   <div class="comp-body">
+     <div class="comp-pane" id="cp_post"><textarea class="inp" id="ap_texto" placeholder="Escribí una actualización o nota de gestión que quede en el registro..."></textarea>
+       <button class="btn orange full" style="margin-top:8px" onclick="addActPost('${id}')">Publicar en el registro</button></div>
+     <div class="comp-pane" id="cp_email" style="display:none">
+       <input class="inp" id="ae_to" value="${to}" placeholder="Email del cliente" inputmode="email" style="margin-bottom:8px">
+       <input class="inp" id="ae_asunto" placeholder="Asunto" style="margin-bottom:8px">
+       <textarea class="inp" id="ae_cuerpo" placeholder="Mensaje..."></textarea>
+       <label class="btn ghost full" style="margin-top:8px;cursor:pointer">📎 Adjuntar archivo(s)<input type="file" id="ae_files" multiple style="display:none" onchange="emailFilesPick(this)"></label>
+       <div id="ae_filelist" class="muted" style="font-size:11px;margin-top:6px"></div>
+       <button class="btn orange full" style="margin-top:8px" onclick="addActEmail('${id}')">✉️ Enviar correo</button>
+       <div class="muted" style="font-size:11px;margin-top:6px">Abre tu app de correo con el mensaje listo y queda en el historial de la ficha (con los adjuntos descargables). Cuando el cliente responda, registrá la respuesta con “+ Registrar respuesta”.</div></div>
+     <div class="comp-pane" id="cp_tarea" style="display:none">
+       <input class="inp" id="at_titulo" placeholder="Ej.: Llamar para reintento de contacto" style="margin-bottom:8px">
+       <label class="muted" style="font-size:11px;display:block;margin-bottom:4px">Vence (recordatorio)</label><input class="inp" type="datetime-local" id="at_vence" style="margin-bottom:8px">
+       <button class="btn orange full" onclick="addActTarea('${id}')">✅ Crear tarea</button></div>
+     <div class="comp-pane" id="cp_evento" style="display:none">
+       <input class="inp" id="av_titulo" placeholder="Ej.: Reintento de contacto / visita" style="margin-bottom:8px">
+       <div class="two"><input class="inp" type="date" id="av_fecha"><input class="inp" type="time" id="av_hora"></div>
+       <textarea class="inp" id="av_notas" placeholder="Notas (opcional)" style="margin-top:8px"></textarea>
+       <button class="btn orange full" style="margin-top:8px" onclick="addActEvento('${id}')">📅 Agendar evento</button>
+       <div class="muted" style="font-size:11px;margin-top:6px">Aparece en la agenda compartida y podés sumarlo al calendario de tu teléfono para que te avise.</div></div>
+   </div></div>`;
+}
+function actSwitch(t,btn){document.querySelectorAll('.comp-tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');['post','email','tarea','evento'].forEach(k=>{const el=document.getElementById('cp_'+k);if(el)el.style.display=k===t?'':'none'})}
+function actividadesHTML(c){const acts=[...(c.actividades||[])].sort((a,b)=>b.ts-a.ts);
+ if(!acts.length)return '<div class="muted" style="font-size:12.5px">Sin actividad todavía. Publicá una nota, enviá un correo o agendá un reintento de contacto.</div>';
+ const isAdmin=role()==='admin';return acts.map(a=>actRow(a,c.id,isAdmin)).join('');}
+function actRow(a,cid,isAdmin){
+ const del=isAdmin?`<button class="act-del" onclick="delAct('${cid}','${a.id}')" title="Eliminar (solo Dirección)">✕</button>`:'';
+ const meta=`<div class="act-meta">${esc(a.autor||'—')} · ${a.rol||''} · ${new Date(a.ts).toLocaleString('es-AR')}</div>`;
+ if(a.tipo==='post')return wrapAct('📝','Nota publicada',`<div class="act-tx" style="white-space:pre-wrap">${esc(a.texto)}</div>${meta}`,del,'var(--navy)');
+ if(a.tipo==='email'){const reps=(a.replies||[]).map(r=>`<div class="act-reply"><b>↩ Respuesta del cliente</b> · ${new Date(r.ts).toLocaleString('es-AR')}<div style="margin-top:3px;white-space:pre-wrap">${esc(r.texto)}</div></div>`).join('');
+   const atts=(a.adjuntos||[]).length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">${a.adjuntos.map(f=>`<a class="btn ghost sm" href="${f.dataURL}" download="${esc(f.name)}">📎 ${esc(f.name)}</a>`).join('')}</div>`:'';
+   return wrapAct('✉️','Correo enviado',`<div class="act-tx"><b>Para:</b> ${esc(a.to||'—')}<br><b>Asunto:</b> ${esc(a.asunto||'—')}<div style="margin-top:5px;white-space:pre-wrap">${esc(a.cuerpo||'')}</div></div>${atts}${reps}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn ghost sm" href="${mailtoLink(a.to,a.asunto,a.cuerpo)}" target="_blank">Reenviar</a><button class="btn ghost sm" onclick="replyEmail('${cid}','${a.id}')">+ Registrar respuesta</button></div>${meta}`,del,'var(--blue)');}
+ if(a.tipo==='tarea'){const over=a.venceTs&&!a.hecha&&a.venceTs<Date.now();
+   return wrapAct('✅',a.hecha?'Tarea completada':'Tarea',`<label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer"><input type="checkbox" ${a.hecha?'checked':''} onchange="toggleTarea('${cid}','${a.id}')" style="width:18px;height:18px;margin-top:1px;accent-color:var(--green)"><span><span class="act-tx" style="${a.hecha?'text-decoration:line-through;color:var(--grey)':''}">${esc(a.titulo)}</span>${a.venceTs?`<div class="act-due ${over?'over':''}">⏰ Vence: ${new Date(a.venceTs).toLocaleString('es-AR')}${over?' · vencida':''}</div>`:''}</span></label>${meta}`,del,over?'var(--red)':'var(--green)');}
+ if(a.tipo==='evento')return wrapAct('📅','Evento / reintento',`<div class="act-tx"><b>${esc(a.titulo)}</b><div class="act-due">🗓 ${a.fecha||''} ${a.hora||''}</div>${a.notas?`<div style="margin-top:4px;white-space:pre-wrap">${esc(a.notas)}</div>`:''}</div><a class="btn ghost sm" style="margin-top:8px" href="${gcalLink(a)}" target="_blank">+ Agregar a mi calendario</a>${meta}`,del,'var(--orange)');
+ return '';
+}
+function wrapAct(ic,tag,inner,del,color){return `<div class="act-item" style="border-left-color:${color}"><div class="act-head"><span class="act-ic">${ic}</span><span class="act-tag">${tag}</span>${del}</div>${inner}</div>`}
+function mailtoLink(to,sub,body){return `mailto:${encodeURIComponent(to||'')}?subject=${encodeURIComponent('SPS BA · '+(sub||''))}&body=${encodeURIComponent(body||'')}`}
+function gcalLink(a){const d=(a.fecha||'').replace(/-/g,'');const hh=(a.hora||'09:00');const s=d+'T'+hh.replace(':','')+'00';const eh=String(Math.min(23,(parseInt(hh.slice(0,2))||9)+1)).padStart(2,'0');const e=d+'T'+eh+hh.slice(3,5)+'00';return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('SPS BA · '+a.titulo)}&dates=${s}/${e}&details=${encodeURIComponent(a.notas||'Reintento de contacto SPS BA')}`}
+function pushAct(cid,act){const c=clientById(cid);c.actividades=c.actividades||[];act.id=uid();act.autor=S.session.name;act.rol=role();act.code=S.session.code;act.ts=Date.now();c.actividades.push(act);_save();openClient(cid)}
+function addActPost(cid){const t=document.getElementById('ap_texto').value.trim();if(!t){alert('Escribí algo');return}pushAct(cid,{tipo:'post',texto:t});toast('Publicado')}
+let _emailAtts=[];
+function emailFilesPick(inp){_emailAtts=[];const files=[...inp.files];const list=document.getElementById('ae_filelist');if(!files.length){list.textContent='';return}list.textContent='Cargando...';let done=0;files.forEach(f=>{const r=new FileReader();r.onload=()=>{_emailAtts.push({name:f.name,dataURL:r.result,size:f.size});done++;if(done===files.length)list.innerHTML=_emailAtts.map(a=>`📎 ${esc(a.name)} (${Math.round(a.size/1024)} KB)`).join('<br>')};r.readAsDataURL(f)})}
+async function addActEmail(cid){
+  const to=document.getElementById('ae_to').value.trim(),
+        asunto=document.getElementById('ae_asunto').value.trim(),
+        cuerpo=document.getElementById('ae_cuerpo').value.trim();
+  if(!to){alert('Poné el email del cliente');return}
+  let enviado=false;
+  if(EMAIL_ON && window.emailjs){
+    try{
+      await emailjs.send(EMAIL_CFG.serviceId, EMAIL_CFG.templateId, {
+        to_email:to, subject:'SPS BA · '+(asunto||''), message:cuerpo,
+        from_name:EMAIL_CFG.from_name, reply_to:EMAIL_CFG.reply_to
+      });
+      enviado=true; toast('✓ Correo enviado a '+to);
+    }catch(err){ console.error('EmailJS send',err); toast('No salió el envío directo, abro tu app de correo'); }
+  }
+  if(!enviado){ window.open(mailtoLink(to,asunto,cuerpo),'_blank'); toast('Correo registrado (vía app de correo)'); }
+  pushAct(cid,{tipo:'email',to,asunto,cuerpo,replies:[],adjuntos:_emailAtts.slice(),enviado});
+  _emailAtts=[];
+}
+function addActTarea(cid){const titulo=document.getElementById('at_titulo').value.trim();if(!titulo){alert('Poné un título');return}const v=document.getElementById('at_vence').value;pushAct(cid,{tipo:'tarea',titulo,venceTs:v?new Date(v).getTime():null,hecha:false});toast('Tarea creada')}
+function addActEvento(cid){const titulo=document.getElementById('av_titulo').value.trim();if(!titulo){alert('Poné un título');return}pushAct(cid,{tipo:'evento',titulo,fecha:document.getElementById('av_fecha').value,hora:document.getElementById('av_hora').value,notas:document.getElementById('av_notas').value.trim()});toast('Evento agendado')}
+function toggleTarea(cid,aid){const a=clientById(cid).actividades.find(x=>x.id===aid);a.hecha=!a.hecha;_save();openClient(cid)}
+function replyEmail(cid,aid){const t=prompt('Pegá la respuesta del cliente:','');if(!t)return;const a=clientById(cid).actividades.find(x=>x.id===aid);a.replies=a.replies||[];a.replies.push({texto:t,ts:Date.now(),autor:S.session.name});_save();openClient(cid);toast('Respuesta registrada')}
+function delAct(cid,aid){if(role()!=='admin'){alert('Solo la Dirección puede borrar registros.');return}if(!confirm('¿Eliminar este registro de la ficha?'))return;const c=clientById(cid);c.actividades=c.actividades.filter(x=>x.id!==aid);_save();openClient(cid)}
+
+/* ============ AGENDA COMPARTIDA ============ */
+let CAL=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let SELDAY=null;
+function ymd(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function eventsByDay(){const m={};S.obras.forEach(o=>{if(o.fecha){(m[o.fecha]=m[o.fecha]||[]).push(o)}});return m}
+function eventsClientByDay(){const m={};(S.clients||[]).forEach(c=>{(c.actividades||[]).forEach(a=>{if(a.tipo==='evento'&&a.fecha){(m[a.fecha]=m[a.fecha]||[]).push({c,a})}})});return m}
+function eventCalRow(it){const a=it.a,c=it.c;return `<div class="card" style="padding:13px;border-left:3px solid var(--orange)" onclick="openClient('${c.id}')"><div style="display:flex;gap:11px;align-items:center"><div style="text-align:center;min-width:48px"><div class="mono" style="font-weight:700;font-size:14px;color:var(--orange-d)">${a.hora||'--:--'}</div></div><div style="flex:1;border-left:1px solid var(--line);padding-left:11px"><div style="font-weight:600;font-size:13.5px">📅 ${esc(a.titulo)}</div><div class="muted" style="font-size:11.5px">${esc(c.nombre)} · reintento de contacto</div></div></div></div>`}
+function viewAgenda(){
+ const y=CAL.getFullYear(),mo=CAL.getMonth();
+ const first=new Date(y,mo,1);const startDow=(first.getDay()+6)%7;const ndays=new Date(y,mo+1,0).getDate();
+ const ev=eventsByDay();const evc=eventsClientByDay();const todayStr=ymd(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+ if(!SELDAY)SELDAY=todayStr;
+ const monthLbl=first.toLocaleDateString('es-AR',{month:'long',year:'numeric'});
+ let cells='';
+ for(let i=0;i<startDow;i++)cells+='<div class="cal-cell out"></div>';
+ for(let d=1;d<=ndays;d++){const ds=ymd(y,mo,d);const list=ev[ds]||[];
+   cells+=`<div class="cal-cell${SELDAY===ds?' sel':''}${ds===todayStr?' today':''}" onclick="selDay('${ds}')"><span class="cn">${d}</span><span class="cdots">${list.slice(0,3).map(o=>`<span class="cdot s-${o.status}"></span>`).join('')}${(evc[ds]||[]).slice(0,2).map(()=>'<span class="cdot s-event"></span>').join('')}</span></div>`;
+ }
+ const dow=['L','M','M','J','V','S','D'];
+ const selList=(ev[SELDAY]||[]).slice().sort((a,b)=>(a.hora||'').localeCompare(b.hora||''));
+ const selConvos=S.convos.filter(c=>c.fecha===SELDAY);
+ const conf=S.obras.filter(o=>o.fecha&&o.fecha.slice(0,7)===`${y}-${String(mo+1).padStart(2,'0')}`).length;
+ let selLbl=SELDAY;try{selLbl=new Date(SELDAY+'T00:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+ let html=`<div class="section-h"><h2>Calendario de instalación</h2><button class="btn orange sm" onclick="assignDay('${SELDAY}')">+ Asignar obra</button></div>
+   <div class="muted" style="font-size:12.5px;margin-bottom:12px">Compartido por todo el equipo. Las obras se agendan acá y se registran solas cuando el técnico confirma la convocatoria.</div>
+   <div class="card pad">
+     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button class="iconbtn" onclick="calMove(-1)">‹</button><b class="disp" style="font-size:15px;text-transform:capitalize">${monthLbl}</b><button class="iconbtn" onclick="calMove(1)">›</button></div>
+     <div class="cal-dow">${dow.map(d=>`<span>${d}</span>`).join('')}</div>
+     <div class="cal-grid">${cells}</div>
+     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:var(--grey)"><span><i class="cdot s-work" style="display:inline-block;vertical-align:middle"></i> Trabajando</span><span><i class="cdot s-done" style="display:inline-block"></i> Finalizada</span><span><i class="cdot s-stop" style="display:inline-block"></i> Parada</span><span><i class="cdot s-event" style="display:inline-block"></i> Reintento/evento</span></div>
+   </div>
+   <div class="section-h" style="margin-top:16px"><h2 style="font-size:16px;text-transform:capitalize">${selLbl}</h2></div>`;
+ const selEvents=evc[SELDAY]||[];
+ if(!selList.length&&!selConvos.length&&!selEvents.length)html+=emptyBox('🗓','Sin actividad este día. Asigná una obra o agendá un reintento desde una ficha de cliente.');
+ else html+=`<div class="grid">${selList.map(calObraRow).join('')}${selEvents.map(eventCalRow).join('')}${selConvos.map(agendaRow).join('')}</div>`;
+ return html;
+}
+function calObraRow(o){const st=STATUS[o.status];
+ return `<div class="card" style="padding:13px" onclick="openObra('${o.id}')"><div style="display:flex;gap:11px;align-items:center">
+   <div style="text-align:center;min-width:48px"><div class="mono" style="font-weight:700;font-size:14px;color:var(--navy)">${o.hora||'--:--'}</div></div>
+   <div style="flex:1;border-left:1px solid var(--line);padding-left:11px"><div style="font-weight:600;font-size:13.5px">${esc(obraClientName(o))||o.code}</div><div class="muted" style="font-size:11.5px">${o.code}${o.tecnico?' · '+esc(o.tecnico):''}${o.dir?' · '+esc(o.dir):''}</div></div>
+   <span class="st ${st.cl}" style="padding:4px 8px;font-size:10px"><span class="dot"></span>${st.n}</span></div></div>`;
+}
+function selDay(ds){SELDAY=ds;render()}
+function calMove(n){CAL=new Date(CAL.getFullYear(),CAL.getMonth()+n,1);render()}
+function assignDay(ds){
+ const list=S.obras.filter(o=>o.status!=='done');
+ if(!list.length){alert('No hay obras para agendar. Creá una obra primero.');return}
+ openModal('Asignar obra · '+ds,`
+   <div class="field"><label>Obra</label><select class="inp" id="ad_obra">${list.map(o=>`<option value="${o.id}">${esc(obraClientName(o))||o.code} · ${o.code}</option>`).join('')}</select></div>
+   <div class="field"><label>Hora</label><input class="inp" type="time" id="ad_hora"></div>
+   <div class="muted" style="font-size:11.5px">Quedará visible en el calendario para todo el equipo.</div>`,
+   [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Agendar',c:'orange',f:`doAssign('${ds}')`}]);
+}
+function doAssign(ds){const o=S.obras.find(x=>x.id===document.getElementById('ad_obra').value);o.fecha=ds;o.hora=document.getElementById('ad_hora').value;_save();closeModal();render();toast('Obra agendada')}
+function agendaRow(c){const o=S.obras.find(x=>x.id===c.obraId)||{};const st=CONVST[c.status];const cli=o.clientId?clientName(o.clientId):(o.cliente||'Obra');
+ const lab=c.status==='acc'?'Confirmada':c.status==='rej'?'Rechazada':'Pendiente';
+ return `<div class="card" style="padding:13px" onclick="openConvo('${c.id}')">
+   <div style="display:flex;gap:11px;align-items:center">
+     <div style="text-align:center;min-width:50px"><div class="mono" style="font-weight:700;font-size:13px;color:var(--navy)">${c.fecha?c.fecha.slice(8,10)+'/'+c.fecha.slice(5,7):'—'}</div><div class="mono" style="font-size:11px;color:var(--grey)">${c.hora||'--:--'}</div></div>
+     <div style="flex:1;border-left:1px solid var(--line);padding-left:11px"><div style="font-weight:600;font-size:13.5px">${esc(cli)}</div><div class="muted" style="font-size:11.5px">${esc(c.tecnico)} · ${o.code||''} · ${fmt(c.tarifa)}</div></div>
+     <span class="st ${st.cl}" style="padding:4px 8px;font-size:10px"><span class="dot"></span>${lab}</span>
+   </div></div>`;
+}
+function saveFx(){S.fx.rate=+document.getElementById('fxRate').value||FX_DEFAULT;_save();toast('Cotización actualizada')}
+function saveIntegrations(){S.integ=S.integ||{};const g=id=>document.getElementById(id)?document.getElementById(id).value.trim():'';
+ S.integ.waPhoneId=g('ig_wa_phid');S.integ.waWaba=g('ig_wa_waba');S.integ.waToken=g('ig_wa_tok');S.integ.waWebhook=g('ig_wa_hook');S.integ.waVerify=g('ig_wa_verify');
+ S.integ.webUrl=g('ig_web_url');S.integ.webKey=g('ig_web_key');S.integ.webOrigen=g('ig_web_orig');
+ S.integ.emProv=g('ig_em_prov');S.integ.emFrom=g('ig_em_from');S.integ.emKey=g('ig_em_key');
+ _save();toast('Integraciones guardadas · listo para conectar el backend')}
+function testIntegrations(){const i=S.integ||{};const ok=[];const miss=[];
+ (i.waToken&&i.waPhoneId)?ok.push('WhatsApp API'):miss.push('WhatsApp API');
+ i.webUrl?ok.push('Sitio web'):miss.push('Sitio web');
+ (i.emProv&&i.emKey&&i.emFrom)?ok.push('Email'):miss.push('Email');
+ alert('Integraciones detectadas:\n\n✓ '+ok.join(', ')+(miss.length?'\n\n— Faltan: '+miss.join(', '):'')+'\n\nLas credenciales están guardadas y serán usadas por el backend cuando lo conectes.')}
+/* WhatsApp envío (usa backend si está; si no, deeplink) */
+async function sendWhatsApp(phone,msg){const i=S.integ||{};if(i.waWebhook&&i.waToken){try{const r=await fetch(i.waWebhook.replace(/\/in$/,'/out'),{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+i.waToken},body:JSON.stringify({to:phone,text:msg})});if(r.ok){toast('WhatsApp enviado por API');return true}}catch(e){}}
+ window.open(waLink(phone,msg),'_blank');return false}
+/* Lead entrante desde el sitio (también disponible por API externa) */
+function ingestLead(payload){const orig=(S.integ&&S.integ.webOrigen)||'Web';const c={id:uid(),code:genClient(),nombre:payload.nombre||'Lead web',tipo:CLIENT_TIPOS[0],origen:orig,tel:payload.tel||'',email:payload.email||'',dir:payload.dir||'',idioma:'Español',notas:payload.mensaje||'',bitacora:[],actividades:[],createdAt:Date.now()};
+ S.clients.push(c);
+ c.actividades.push({id:uid(),tipo:'post',autor:'Sitio web',rol:'sistema',ts:Date.now(),texto:'📥 Lead del sitio: '+(payload.mensaje||'(sin mensaje)')+(payload.tel?' · Tel: '+payload.tel:'')});
+ // Tarea de reintento en 24h
+ c.actividades.push({id:uid(),tipo:'tarea',autor:'Sitio web',rol:'sistema',ts:Date.now(),titulo:'Llamar al lead web '+(c.nombre),venceTs:Date.now()+24*3600*1000,hecha:false});
+ _save();return c}
+window.spsbaIngestLead=ingestLead; // accesible desde la consola para pruebas
+/* ============ LEADS (bandeja web/Instagram) ============ */
+let LEADS=[];
+async function loadLeads(silent){
+  if(!sb||!CLOUD.org_id)return;
+  try{
+    const r=await sb.from('leads').select('*').eq('status','nuevo').order('created_at',{ascending:false});
+    LEADS=r.data||[];
+    if(typeof buildNav==='function')buildNav();
+    if(!silent && TAB==='leads')render();
+  }catch(e){ console.error('loadLeads',e); if(!silent)toast('No se pudieron cargar los leads'); }
+}
+function openLeads(){TAB='leads';buildNav();render();loadLeads();}
+function viewLeads(){
+  if(role()==='tecnico')return '<div class="muted" style="font-size:13px">Sin acceso.</div>';
+  let html=`<div class="section-h"><h2>📥 Leads · consultas web/Instagram</h2><button class="btn ghost sm" onclick="loadLeads()">↻ Actualizar</button></div>`;
+  if(!LEADS.length)return html+`<div class="card pad"><div class="muted" style="font-size:12.5px">No hay leads nuevos. Cuando alguien completa el formulario de tu web (o el link que compartís en Instagram), aparece acá para convertirlo en cliente con un toque.</div></div>`;
+  html+=LEADS.map(l=>{const wa=String(l.telefono||'').replace(/[^0-9]/g,'');return `<div class="card pad" style="margin-bottom:10px">
+    <div><b style="font-size:14px">${esc(l.nombre||'Sin nombre')}</b> <span class="pill cat" style="font-size:10px">${esc(l.origen||'Web')}</span>
+     <div class="muted" style="font-size:12px;margin-top:3px">${l.telefono?'📱 '+esc(l.telefono):''}${l.email?' · ✉ '+esc(l.email):''}</div>
+     ${l.direccion?`<div class="muted" style="font-size:12px">📍 ${esc(l.direccion)}</div>`:''}
+     ${l.mensaje?`<div style="font-size:12.5px;margin-top:6px">${esc(l.mensaje)}</div>`:''}
+     <div class="muted" style="font-size:10.5px;margin-top:5px">${l.created_at?new Date(l.created_at).toLocaleString('es-AR'):''}</div></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+     <button class="btn orange sm" onclick="convertLead('${l.id}')">✓ Convertir en cliente</button>
+     ${wa?`<a class="btn ghost sm" href="https://wa.me/${wa}?text=${encodeURIComponent('Hola '+(l.nombre||'')+', te escribimos de SPS BA por tu consulta. ¿Cómo podemos ayudarte?')}" target="_blank" rel="noopener">WhatsApp</a>`:''}
+     <button class="btn ghost sm" onclick="discardLead('${l.id}')">Descartar</button>
+    </div></div>`}).join('');
+  return html;
+}
+async function convertLead(id){
+  const l=LEADS.find(x=>x.id===id);if(!l)return;
+  ingestLead({nombre:l.nombre,tel:l.telefono,email:l.email,dir:l.direccion,mensaje:l.mensaje});
+  try{ if(sb)await sb.from('leads').update({status:'convertido'}).eq('id',id); }catch(e){console.error('convertLead',e);}
+  LEADS=LEADS.filter(x=>x.id!==id);buildNav();render();toast('Lead convertido en cliente ✓');
+}
+async function discardLead(id){
+  try{ if(sb)await sb.from('leads').update({status:'descartado'}).eq('id',id); }catch(e){console.error('discardLead',e);}
+  LEADS=LEADS.filter(x=>x.id!==id);buildNav();render();toast('Lead descartado');
+}
+function presuClientPick(){const id=document.getElementById('pc_client').value;if(!id)return;const c=clientById(id);document.getElementById('pc_cli').value=c.nombre;const d=document.getElementById('pc_dir');if(!d.value)d.value=c.dir||''}
+
+/* ============ CONVOCATORIAS / FLUJO TÉCNICO ============ */
+function renderContrato(c,tsOverride){
+ const o=S.obras.find(x=>x.id===c.obraId)||{};
+ const map={obra:o.code||'—',cliente:o.cliente||'—',dir:o.dir||'—',fecha:c.fecha||'a coordinar',hora:c.hora||'—',tecnico:c.tecnico||'—',tarifa:fmt(c.tarifa),
+   ts:tsOverride||(c.contrato&&c.contrato.ts?new Date(c.contrato.ts).toLocaleString('es-AR'):'—')};
+ return fillTpl((S.tpls&&S.tpls.cumplimiento?S.tpls.cumplimiento.texto:CONTRATO_DEFAULT),map);
+}
+function convocarTecnico(obraId){
+ const o=S.obras.find(x=>x.id===obraId);const tecs=S.users.filter(u=>u.role==='tecnico');
+ if(!tecs.length){alert('Primero creá un técnico en Ajustes.');return}
+ openModal('Convocar técnico',`
+  <div class="muted" style="font-size:12.5px;margin-bottom:10px">Validá el costo y el stock, proponé fecha, hora y tarifa, y enviá la convocatoria. El técnico confirma y firma el contrato desde su panel.</div>
+  <div class="field"><label>Técnico</label><select class="inp" id="cv_tec">${tecs.map(t=>`<option value="${esc(t.name)}" data-ph="${esc(t.phone||'')}" ${o.tecnico===t.name?'selected':''}>${esc(t.name)}${t.phone?' · '+esc(t.phone):' · sin teléfono'}</option>`).join('')}</select></div>
+  <div class="two"><div class="field"><label>Fecha propuesta</label><input class="inp" type="date" id="cv_fecha"></div>
+  <div class="field"><label>Hora</label><input class="inp" type="time" id="cv_hora"></div></div>
+  <div class="field"><label>Tarifa ofrecida al técnico</label><input class="inp" type="number" id="cv_tarifa" placeholder="0"></div>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;background:var(--green-soft);padding:11px;border-radius:10px"><input type="checkbox" id="cv_stock" style="width:18px;height:18px;margin-top:1px;accent-color:var(--green)"> Validé el <b>&nbsp;costo&nbsp;</b> y la <b>&nbsp;disponibilidad de stock&nbsp;</b> de los materiales.</label>`,
+  [{t:'Cancelar',c:'ghost',f:'closeModal()'},{t:'Enviar al técnico',c:'orange',f:`enviarConvo('${obraId}')`}]);
+}
+function enviarConvo(obraId){
+ const o=S.obras.find(x=>x.id===obraId);const sel=document.getElementById('cv_tec');
+ const tec=sel.value,phone=sel.selectedOptions[0].dataset.ph;
+ const fecha=document.getElementById('cv_fecha').value,hora=document.getElementById('cv_hora').value;
+ const tarifa=+document.getElementById('cv_tarifa').value||0,stockOK=document.getElementById('cv_stock').checked;
+ if(!stockOK){alert('Confirmá que validaste el costo y el stock antes de convocar.');return}
+ const c={id:uid(),obraId,tecnico:tec,phone,fecha,hora,tarifa,stockOK,status:'pend',contrato:null,motivo:'',createdBy:S.session.name,createdAt:Date.now()};
+ S.convos.push(c);if(!o.tecnico)o.tecnico=tec;_save();
+ const msg=`SPS BA — Convocatoria de trabajo\nObra: ${o.cliente||'-'} (${o.code})\nDirección: ${o.dir||'-'}\nFecha: ${fecha||'a coordinar'} ${hora||''}\nTarifa ofrecida: ${fmt(tarifa)}\nStock y costo: validados ✔\n\nConfirmá disponibilidad, hora y tarifa, y firmá el contrato de cumplimiento desde la app SPS BA (acceso de técnico). Respondé este mensaje si aceptás.`;
+ closeModal();
+ if(onlyDigits(phone)){window.open(waLink(phone,msg),'_blank');toast('Enviada por WhatsApp')}else{toast('Convocatoria creada')}
+ render();
+}
+function viewConv(){
+ let convos=[...S.convos].reverse();
+ if(role()==='tecnico')convos=convos.filter(sameTec);
+ const pend=convos.filter(c=>c.status==='pend'),otros=convos.filter(c=>c.status!=='pend');
+ let html=`<div class="section-h"><h2>${role()==='tecnico'?'Convocatorias':'Procesos · Convocatorias'}</h2></div>`;
+ if(role()==='tecnico'&&pend.length)html+=`<div class="banner">🔔 Tenés ${pend.length} convocatoria(s) esperando tu confirmación.</div>`;
+ if(!convos.length)return html+emptyBox('🔔','No hay convocatorias todavía');
+ if(pend.length)html+=`<div class="eyebrow">Pendientes</div><div class="grid">${pend.map(convoCard).join('')}</div>`;
+ if(otros.length)html+=`<div class="eyebrow" style="margin-top:16px">Historial</div><div class="grid">${otros.map(convoCard).join('')}</div>`;
+ return html;
+}
+function convoCard(c){const o=S.obras.find(x=>x.id===c.obraId)||{};const st=CONVST[c.status];
+ return `<div class="card" style="padding:14px" onclick="openConvo('${c.id}')">
+   <div style="display:flex;justify-content:space-between;gap:10px"><div><div class="nm" style="font-weight:600">${esc(o.cliente)||'Obra'}</div><div class="muted" style="font-size:11.5px">${esc(o.dir)||'—'}</div></div>
+   <span class="st ${st.cl}"><span class="dot"></span>${st.n}</span></div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><span class="code">${o.code||''}</span><span class="pill">🗓 ${c.fecha||'a coordinar'} ${c.hora||''}</span><span class="pill cat" style="margin-left:auto">${fmt(c.tarifa)}</span></div>
+   ${role()!=='tecnico'?`<div class="muted" style="font-size:11px;margin-top:7px">Técnico: ${esc(c.tecnico)}${c.status==='rej'&&c.motivo?' · Motivo: '+esc(c.motivo):''}</div>`:''}
+ </div>`;
+}
+function openConvo(id){const c=S.convos.find(x=>x.id===id);const o=S.obras.find(x=>x.id===c.obraId)||{};const isTec=role()==='tecnico';
+ const prev=renderContrato(c,(isTec&&c.status==='pend')?'(se sella al aceptar)':undefined);
+ let body=`<div class="eyebrow">${o.code||''} · ${CONVST[c.status].n}</div>
+  <h3 style="font-size:18px">${esc(o.cliente)||'Obra'}</h3><div class="muted" style="font-size:12.5px;margin-bottom:12px">${esc(o.dir)||'—'}</div>
+  <div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><div class="l">Fecha / hora</div><div class="v" style="font-size:15px">${c.fecha||'—'} ${c.hora||''}</div></div><div class="kpi"><div class="l">Tarifa</div><div class="v o" style="font-size:18px">${fmt(c.tarifa)}</div></div></div>
+  <div class="hr"></div><div class="eyebrow">Contrato de cumplimiento</div>
+  <pre style="font-family:'IBM Plex Mono';font-size:11px;white-space:pre-wrap;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink)">${esc(prev)}</pre>`;
+ let foot;
+ if(isTec&&c.status==='pend'){
+   body+=`<div class="field" style="margin-top:12px"><label>Confirmá la hora</label><input class="inp" type="time" id="ac_hora" value="${c.hora||''}"></div>
+    <label style="display:flex;gap:10px;align-items:center;font-size:13px;margin:8px 0"><input type="checkbox" id="ac_tar" style="width:18px;height:18px;accent-color:var(--green)"> Acepto la tarifa de <b>&nbsp;${fmt(c.tarifa)}</b></label>
+    <div class="field"><label>Tu nombre (firma digital)</label><input class="inp" id="ac_nom" value="${esc(c.tecnico)}"></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;background:var(--green-soft);padding:11px;border-radius:10px"><input type="checkbox" id="ac_con" style="width:18px;height:18px;margin-top:1px;accent-color:var(--green)"> Confirmo disponibilidad y <b>&nbsp;acepto el contrato de cumplimiento</b>.</label>`;
+   foot=[{t:'Rechazar',c:'danger',f:`rechazarConvo('${id}')`},{t:'Aceptar y firmar',c:'orange',f:`aceptarConvo('${id}')`}];
+ }else if(isTec){foot=[{t:'Cerrar',c:'ghost',f:'closeModal();render()'}];}
+ else{ if(c.contrato&&c.contrato.aceptado)body+=`<div class="banner" style="background:var(--green-soft);border-color:#bfe6d2;color:#147a51;margin-top:12px">✔ Firmado por ${esc(c.contrato.nombre)} · ${new Date(c.contrato.ts).toLocaleString('es-AR')}</div>`;
+   foot=[{t:c.status==='pend'?'Cancelar':'Eliminar',c:'danger',f:`cancelConvo('${id}')`},{t:'Cerrar',c:'orange',f:'closeModal();render()'}]; }
+ openModal('Convocatoria',body,foot);
+}
+function aceptarConvo(id){const c=S.convos.find(x=>x.id===id);
+ if(!document.getElementById('ac_tar').checked||!document.getElementById('ac_con').checked){alert('Aceptá la tarifa y el contrato para confirmar.');return}
+ c.hora=document.getElementById('ac_hora').value||c.hora;const nom=document.getElementById('ac_nom').value.trim()||c.tecnico;
+ c.status='acc';c.contrato={aceptado:true,nombre:nom,ts:Date.now(),texto:renderContrato(c,new Date().toLocaleString('es-AR'))};
+ const o=S.obras.find(x=>x.id===c.obraId);if(o){o.tecnico=c.tecnico;if(c.fecha)o.fecha=c.fecha;if(c.hora)o.hora=c.hora;if(o.status==='disp')o.status='work'}_save();
+ closeModal();render();toast('Contrato firmado ✔');
+ const adm=S.users.find(u=>u.role==='admin');
+ if(adm&&onlyDigits(adm.phone)){window.open(waLink(adm.phone,`SPS BA — ${c.tecnico} ACEPTÓ la obra ${o?o.code:''} (${c.fecha||''} ${c.hora||''}). Tarifa ${fmt(c.tarifa)}. Contrato firmado.`),'_blank')}
+}
+function rechazarConvo(id){const c=S.convos.find(x=>x.id===id);c.status='rej';c.motivo=prompt('Motivo del rechazo (opcional):','')||'';_save();closeModal();render();toast('Convocatoria rechazada')}
+function cancelConvo(id){if(!confirm('¿Eliminar esta convocatoria?'))return;S.convos=S.convos.filter(x=>x.id!==id);_save();closeModal();render()}
+function convosForObra(id){return S.convos.filter(c=>c.obraId===id)}
+function procesoBoard(){
+ const steps=['Cotización','Validar costo y stock','Convocar técnico','Confirma hora + tarifa','Firma contrato','Orden de trabajo','Ejecución + fotos','Validación final'];
+ const pend=S.convos.filter(c=>c.status==='pend').length,acc=S.convos.filter(c=>c.status==='acc').length;
+ return `<div class="section-h" style="margin-top:22px"><h2 style="font-size:17px">⇄ Proceso de obra</h2><button class="btn ghost sm" onclick="TAB='conv';buildNav();render()">Convocatorias${pend?' · '+pend:''}</button></div>
+ <div class="card pad"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${steps.map((s,i)=>`<span class="pill" style="background:${i<2?'var(--orange-soft)':'var(--line-2)'};color:${i<2?'var(--orange-d)':'var(--grey)'}"><b class="mono">${i+1}</b>&nbsp;${s}</span>${i<steps.length-1?'<span style="color:var(--grey-2)">→</span>':''}`).join('')}</div>
+ <div class="hr"></div><div style="display:flex;gap:10px"><div class="kpi" style="flex:1;border:none;padding:0"><div class="l">Esperando técnico</div><div class="v">${pend}</div></div><div class="kpi" style="flex:1;border:none;padding:0"><div class="l">Contratos firmados</div><div class="v o">${acc}</div></div></div></div>`;
+}
+
+/* ============ MODAL / HELPERS ============ */
+function openModal(title,body,foot){document.getElementById('mTitle').textContent=title;document.getElementById('mBody').innerHTML=body;
+ document.getElementById('mFoot').innerHTML=(foot||[]).map(f=>`<button class="btn ${f.c||'ghost'} ${foot.length<=2?'full':''}" onclick="${f.f}">${f.t}</button>`).join('');
+ document.getElementById('mbg').classList.add('on');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('mbg').classList.remove('on');document.body.style.overflow=''}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function emptyBox(ic,t){return `<div class="empty"><div class="ic">${ic}</div>${t}</div>`}
+function readPhoto(file,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const max=1000;let w=img.width,h=img.height;if(w>h&&w>max){h=h*max/w;w=max}else if(h>max){w=w*max/h;h=max}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.72))};img.src=r.result};r.readAsDataURL(file)}
+let _toastT;function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:80;box-shadow:var(--sh-lg)';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(_toastT);_toastT=setTimeout(()=>t.style.opacity=0,1600)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+boot();
+</script>
+</body>
+</html>
